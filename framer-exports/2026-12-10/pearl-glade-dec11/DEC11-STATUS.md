@@ -1,7 +1,7 @@
-# December 11 requirements: status on pearl-glade (2026-12-10, after deploy and testing)
+# December 11 requirements: status on pearl-glade (2026-12-10, after deploy, testing and QA corrections)
 
 Everything below is on Framer branch **pearl-glade (d6143lp1n)**:
-- No merges, no branch deletions, **nothing published**.
+- No merges, no branch deletions, **nothing published** (publishing prepared, see §8).
 - experiments, convex-phase-1, main and do-not-merge were not modified.
 - Every Framer write was checked: the active branch stayed pearl-glade, and no child branch was created.
 
@@ -14,7 +14,8 @@ Everything below is on Framer branch **pearl-glade (d6143lp1n)**:
 | `Game/RewardSync.tsx` | eb3c2fbda9656cee | Keeps the server's `reason`. `retryRecommendation()` re-sends with the same attempt key. |
 | `Game/CustomerOutcome.tsx` | 5717580c067d2f42 | The client check matches the server: Minimum Intensity, order wrong → intense → subtle, peak rounded. |
 | `Overrides/CustomerOutcomeOverrides.tsx` | 2dd5412b6f7c7f25 | `withOutcomeCard`, plus a click-capture fallback so each card button runs its tidy-up action exactly once. Success and failure sections follow the server result. |
-| `Overrides/SuppliesShopOverrides.tsx` | ad58f608ce5425c8 | `withSupplyCard` picks the Supply Card variant and its Status Note. |
+| `Overrides/SuppliesShopOverrides.tsx` | 63b7eed9c2655d7c | `withSupplyCard` picks the Supply Card variant and its Status Note. `withSupplyAvailable` now reads **Not enough coins** instead of Available when the supply is open but costs more than the saved balance (Supply Details panel). The status badges also respect a Component Library example's own state. |
+| `Overrides/LibraryShowcaseOverrides.tsx` (new) | 9b93e0de5d313413 | Component Library only. `withShowcaseAvailable / Locked / NotEnoughCurrency / ComingSoon` fix each Supply Card example to one state, independent of the player's coins or progress. Not used on the Supplies Shop. |
 | `Components/OutcomeReport.tsx` | f2d863fd0886554f | New **Declined reasons** control (default on). It is off on /customer-outcome, so the reason appears only on the card. |
 | `Components/PixelButton.tsx` | f76fcb4b241a1baf | Internal links navigate through Framer's router. This fixes the 404 on **New Game** in the editor Preview. Plain links stay as a fallback. |
 | `Overrides/TryOnRoute.tsx` | 75489c0d68c46db5 | A fresh Select for Try-On wins over an old `?product=` left in the Preview address. This fixes Try-On keeping the previous product. |
@@ -49,6 +50,28 @@ Everything below is on Framer branch **pearl-glade (d6143lp1n)**:
 
 - **Outcome Report DBvLwJznx** stays visible as the secondary factual panel: the product, the intensity, and the request's range. Its **Declined reasons** control is off.
 - The existing Outcome Card design was not changed.
+
+### Canvas, /component-library (Supply Card examples, prxJV2Nfv)
+
+| Instance | Override | Shows |
+|---|---|---|
+| nKDcX8icl | `withShowcaseAvailable` | Available, AVAILABLE pill |
+| ViFbnbIY2 | `withShowcaseLocked` | Locked, "Requires: finish the store tutorial" |
+| DiJpXp_bQ | `withShowcaseNotEnoughCurrency` | Not Enough Currency, "You need 5 more coins" |
+| frE2w78yu | `withShowcaseComingSoon` | Coming Soon, "Coming in a future update" (Status Note text changed from "Arrives in a later update" to match the shop wording) |
+
+The Supply Card component itself, its variants and the section anchors are unchanged. The shop cards keep `withSupplyCard`.
+
+### Supply Details panel, /supplies-shop
+
+Only the status pill's text changed (no layout change). Pill, button and message now agree:
+
+| Situation | Pill | Button | Message |
+|---|---|---|---|
+| Available, enough coins | AVAILABLE | Purchase · N coins | none |
+| Available, not enough coins | NOT ENOUGH COINS | Not enough coins (disabled) | "Not enough coins: you need N more." |
+| Locked | LOCKED | Locked (disabled) | "Locked. Meet the unlock requirement above to buy it." |
+| Coming soon | COMING SOON | Coming soon (disabled) | "Coming in a future update, so it can't be bought yet." |
 
 ## 2. Convex dev deployment (done 2026-12-10)
 
@@ -103,6 +126,10 @@ Product lists match the CMS exactly, and every reason message is filled in.
 | 13 | Supply Card: Available and Coming Soon | **Pass.** Gardening items Available; Formulation and Merchandise items Coming Soon. |
 | 13 | Supply Card: Not Enough Currency | **Pass.** After buying the seed packet (10) and the pot (8), the balance is 7. The cards show "Need 3 / 1 / 5 more coins" and NOT ENOUGH COINS. |
 | 13 | Supply Card: Locked | **Not reachable with live data.** No current supply is locked for a player who finished the tutorial. Verified on the canvas (variant GdfbtbmOS) and by the local variant-picker tests. |
+| 13 | Component Library Supply Card examples (Preview) | **Pass** after the showcase overrides: Available, Locked, Not Enough Currency and Coming Soon each show their own state, with balance 7. |
+| 13 | Component Library Outcome Card examples (Preview) | **Pass.** Accepted, Rejected (Too intense), Saving and Failed (dashed, Try Again / Back to Try-On). |
+| 13 | Supply Details: Watering Can (12) with balance 7 | **Pass** after the fix: NOT ENOUGH COINS pill, "Not enough coins" button, "you need 5 more". |
+| 13 | Supply Details: Botanical Extract | **Pass.** COMING SOON pill, "Coming soon" button, future-update message. |
 | 14 | Buttons and Hotspots on the path | **Pass.** Title buttons, Enter the Store, Bell Hotspot, shelf Hotspot → Supplies Shop, card buttons, Back links, Around-the-store buttons. |
 | 8–10 | Offline: Failed, then Try Saving Again; reload while offline | **Manual.** The Chrome extension can't switch DevTools to Offline. See §4. |
 
@@ -119,14 +146,10 @@ Product lists match the CMS exactly, and every reason message is filled in.
 
 ## 4. Manual tests: technical failure and retry
 
-Use the editor Preview of pearl-glade in Chrome. Open DevTools (F12), go to the **Network** tab, and use the throttling menu ("No throttling" → **Offline**).
-
-| Steps | Expected |
-|---|---|
-| a. Accept Sophie's request, pick Cloud Paint, apply at about 40, then Finish. **Set Offline**, then Submit Look. | The card shows **Saving** for a moment, then **Failed**: "Couldn't save yet", "You're offline… Your look is kept in this tab.", and buttons **Try Saving Again** and Choose Another Product. Not Rejected, no coins. |
-| b. Set **No throttling** (online). Wait up to 30 s, or click **Try Saving Again**. | The card shows Saving, then the real verdict (Accepted, already rewarded, 0 coins). |
-| c. Store Ledger, plus `npx convex data customerAttempts` | Exactly **one** new attempt for that look. The balance is unchanged (the request was already paid). |
-| d. Repeat a, then **reload the Preview while still Offline**, then go online. | The queued look is sent automatically after reconnecting. There is still exactly one new attempt. |
+Full step-by-step instructions are in **MANUAL-OFFLINE-TEST.md** (next to this file). In short:
+- Go offline (DevTools → Network → Offline) on Makeup Try-On, **just before** Submit Look.
+- Expected: Saving, then **Failed** ("Couldn't save yet", "Network error: couldn't reach Convex…"), dashed frame, no customer dialogue, no reason, no coins, buttons **Try Saving Again** / Choose Another Product.
+- Reconnect, click **Try Saving Again**: the real verdict appears. The server has exactly one new attempt row with the same `submittedAt`, and the balance changes at most once.
 
 ## 5. Visual review (screenshots saved locally, not committed)
 
@@ -143,13 +166,14 @@ The screenshots show the test player's name, so they stay out of git. They are i
   - live Coming Soon: `-1796897139342-13.jpg`;
   - live Not Enough Currency: `-1796897186310-15.jpg`.
 - Complete **Avatar Creator** (restored saved look): `screenshot-1796897640626-21.jpg`, `-1796897640628-23.jpg`.
+- Component Library Preview, Supply Card examples (all four): `screenshot-1796898817936-26.jpg`, `-1796898825560-28.jpg`.
+- Component Library Preview, Outcome Card examples (all four): `screenshot-1796898825561-30.jpg`.
+- Supply Details, Not Enough Currency: `screenshot-1796898853163-32.jpg`; Coming Soon: `-1796898858404-34.jpg`.
 - Populated **Store Ledger**: `screenshot-1796897333938-17.jpg`, `-1796897333938-18.jpg`.
 
 ## 6. Known limitations
 
 - The avatar preview is the "Temporary Preview" placeholder until the pixel art is drawn.
-- In the editor **Preview** of /component-library, the Supply Card showcase renders all four instances as the base layout. The canvas shows them correctly, and so does the live Supplies Shop. This is most likely a stale compiled module in the Preview, like the Outcome Card module URL.
-- In the Supplies Shop **Supply Details** panel, the status pill reads "AVAILABLE" when you can't afford the item. Its purchase button correctly says "Not enough coins". The panel is not part of this change.
 - The Outcome Card module URL from `api.components.url` points at an older compile without the events. It refreshes when the project is published.
 - Avery cannot be too intense: her range ends at 100.
 
@@ -171,3 +195,25 @@ The screenshots show the test player's name, so they stay out of git. They are i
 | Button | https://framer.com/m/Button-88UT2J.js@oKH9CaSyaBP6md8Jzp2i |
 | Hotspot | https://framer.com/m/Hotspot-5EttcW.js@nO7rXFscjMjF2EiplnHd |
 | Pill | https://framer.com/m/Pill-Tsbm6K.js@cP6HtUyXm4uQQaNLBUB8 |
+
+The Supply Card and Pill module URLs above were read before the QA corrections. The corrections changed only code files and instance overrides, not the components. Re-read all module URLs **after publishing** and use those in Notion.
+
+## 8. Publishing preparation (NOT published, awaiting approval)
+
+`api.publishing.status()` on 2026-12-10, on branch pearl-glade:
+- status **ready**;
+- target **branch**: publishing updates only pearl-glade's own preview, not production and not any other branch;
+- 0 errors, 0 warnings;
+- no branch preview URL exists yet (first publish).
+
+After approval: publish once, then record the preview URL, the Component Library URL, the anchor links, and the refreshed module URLs here.
+
+**Notion pages/links that will need updating after publishing**
+- Any link to the convex-phase-1 or experiments preview used for the Dec 11 walkthrough → the new pearl-glade preview URL.
+- Component Library link → the pearl-glade preview's `/component-library`.
+- Anchor links for Outcome Card, Supply Card, Button, Hotspot and Pill.
+- Versioned module URLs for Outcome Card (currently an older compile), Supply Card, Button, Hotspot and Pill.
+- The Customer Outcome override explanation → NOTION-CustomerOutcome-override.md (line numbers unchanged: that file was not edited in the QA corrections).
+- Design-page node links to Pixel Window / Title Menu (new ids K7m0axDR_ and wpRnad_38 since 2026-12-09).
+
+**Component Library anchors (verified present, unchanged):** `#outcome-card` (fky8y0Z7r), `#supply-card` (n0uBRdlcR), `#button` (uUyJO7aX9), `#hotspot` (X7_s10hzw), `#pill` (r_Xs03p9A). After publishing, each link is `<preview URL>/component-library#<anchor>`.
