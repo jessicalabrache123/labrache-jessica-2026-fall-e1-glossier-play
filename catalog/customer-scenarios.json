@@ -7,6 +7,7 @@
       "customer": "sophie-chen",
       "reward": 25,
       "maxIntensity": 66,
+      "minIntensity": 15,
       "matchProducts": ["cloud-paint", "cloud-paint-plush-blush", "ultralip", "balm-dotcom"]
     },
     {
@@ -15,6 +16,7 @@
       "customer": "avery-brooks",
       "reward": 35,
       "maxIntensity": 100,
+      "minIntensity": 67,
       "matchProducts": ["cloud-paint-plush-blush", "lip-line-duo", "cloud-paint", "ultralip"]
     },
     {
@@ -23,6 +25,7 @@
       "customer": "camille-laurent",
       "reward": 40,
       "maxIntensity": 75,
+      "minIntensity": 34,
       "matchProducts": ["futuredew", "lip-line", "boy-brow", "ultralip"]
     }
   ]

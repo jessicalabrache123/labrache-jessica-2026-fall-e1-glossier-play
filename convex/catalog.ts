@@ -22,6 +22,7 @@ const scenarioValidator = v.object({
   customer: v.string(),
   reward: v.number(),
   maxIntensity: v.number(),
+  minIntensity: v.optional(v.number()),
   matchProducts: v.array(v.string()),
 });
 
@@ -56,6 +57,7 @@ export const importScenarios = internalMutation({
         row.customer === data.customer &&
         row.reward === data.reward &&
         row.maxIntensity === data.maxIntensity &&
+        row.minIntensity === data.minIntensity &&
         JSON.stringify(row.matchProducts) === JSON.stringify(data.matchProducts)
       ) {
         result.unchanged.push(s.slug);
@@ -79,6 +81,7 @@ export const listScenarios = internalQuery({
       customer: v.string(),
       reward: v.number(),
       maxIntensity: v.number(),
+      minIntensity: v.optional(v.number()),
       matchProducts: v.array(v.string()),
       importedAt: v.number(),
       source: v.string(),

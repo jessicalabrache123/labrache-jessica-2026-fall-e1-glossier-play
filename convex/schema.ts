@@ -78,6 +78,9 @@ export default defineSchema({
     customer: v.string(), // Customers "Customer Identifier"
     reward: v.number(), // whole coins, 1-100000
     maxIntensity: v.number(), // 1-100
+    // Customer Scenarios "Minimum Intensity", 0-100 and <= maxIntensity. Optional
+    // while older catalog rows are migrated (missing = no lower bound).
+    minIntensity: v.optional(v.number()),
     matchProducts: v.array(v.string()), // Products "Product Identifier"
     importedAt: v.number(),
     source: v.string(),
@@ -224,6 +227,9 @@ export default defineSchema({
     product: v.string(),
     peakIntensity: v.number(),
     result: v.union(v.literal("success"), v.literal("failure")),
+    // Why a failure was declined. Missing on successes and on attempts saved
+    // before the reason existed.
+    reason: v.optional(v.union(v.literal("wrong_product"), v.literal("too_intense"), v.literal("too_subtle"))),
     rewardStatus: v.union(
       v.literal("rewarded"),
       v.literal("already-rewarded"),

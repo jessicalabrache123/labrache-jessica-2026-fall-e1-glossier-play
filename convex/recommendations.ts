@@ -31,6 +31,8 @@ const CLOCK_SKEW_MS = 5 * 60_000;
 const EARLIEST_SUBMISSION = Date.UTC(2024, 0, 1);
 
 const resultValidator = v.union(v.literal("success"), v.literal("failure"));
+/** null when accepted, and for failures saved before reasons were recorded. */
+const reasonValidator = v.union(v.null(), v.literal("wrong_product"), v.literal("too_intense"), v.literal("too_subtle"));
 const rewardStatusValidator = v.union(
   v.literal("rewarded"),
   v.literal("already-rewarded"),
@@ -45,6 +47,7 @@ const attemptValidator = v.object({
   product: v.string(),
   peakIntensity: v.number(),
   result: resultValidator,
+  reason: reasonValidator,
   rewardStatus: rewardStatusValidator,
   rewardAmount: v.number(),
   submittedAt: v.number(),
@@ -59,6 +62,7 @@ function publicAttempt(a: Doc<"customerAttempts">) {
     product: a.product,
     peakIntensity: a.peakIntensity,
     result: a.result,
+    reason: a.reason ?? null,
     rewardStatus: a.rewardStatus,
     rewardAmount: a.rewardAmount,
     submittedAt: a.submittedAt,
@@ -97,7 +101,7 @@ export const submitRecommendation = mutation({
     if (scenario === null) throw new Error("Unknown customer request");
 
     const peakIntensity = Math.round(Math.max(...args.intensities));
-    const result = evaluateRecommendation(scenario, product, peakIntensity);
+    const { result, reason } = evaluateRecommendation(scenario, product, peakIntensity);
 
     let rewardStatus: Doc<"customerAttempts">["rewardStatus"];
     if (result === "failure") rewardStatus = "failed";
@@ -121,6 +125,7 @@ export const submitRecommendation = mutation({
       product,
       peakIntensity,
       result,
+      ...(reason === null ? {} : { reason }),
       rewardStatus,
       rewardAmount,
       submittedAt,
