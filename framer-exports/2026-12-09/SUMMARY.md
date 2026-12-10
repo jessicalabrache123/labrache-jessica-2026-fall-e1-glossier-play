@@ -1,0 +1,307 @@
+# Framer export summary — 2026-12-09
+
+Full data (CMS records, node paths, instances, tokens, text styles) is in each branch's `inventory.json`. Code files are under `code/`, hash-verified against Framer.
+
+## experiments (ww8aowgon)
+Exported 2026-12-10T05:48:16.151Z. Code files: 44.
+
+### Pages
+- `/component-library` j8f1oseG5 — breakpoints: Desktop PVnQY1_KM
+- `/` augiA20Il — breakpoints: Desktop WQLkyLRf1, Tablet a9JhXxru7, Phone Pv8XXI7BJ
+- `/avatar-customization` ofUX2x94i — breakpoints: Desktop UV1BAdcL2
+- `/flagship-store` OMDsXDAuC — breakpoints: Desktop NGVZ4XE4b
+- `/customer-request` gOwb7HoLz — breakpoints: Desktop ysPMrVpdi
+- `/products` xdFsVSNcy — breakpoints: Desktop a8fBba9Hz
+- `/makeup-try-on` fnN5sr5I5 — breakpoints: Desktop mZ2OkPXMx
+- `/customer-outcome` beaG0QcXc — breakpoints: Desktop jQrU9AcEU
+- `/store-ledger` ut87GCnFD — breakpoints: Desktop AWw98fEH3
+- `/supplies-shop` xPf3TU75I — breakpoints: Desktop KQAyQ79ja
+- `/garden-studio` c5Hd5q8xu — breakpoints: Desktop hDhDAhX6E
+- `/products/:nMa68AQus` eb5fShzeO — breakpoints: Desktop IIJsymgIx
+- `/customer-scenarios/:aoDJhDXeB` h8Mglbr7c — breakpoints: Desktop UokzasVDS
+- `/customers/:x8_FC9rz0` usbmVKTrG — breakpoints: Desktop Ixa3XvHlv
+- `/tutorial-steps/:teNHtAl0_` hwdmsAJXX — breakpoints: Desktop vGkNZllPm
+
+### Components
+- **Supply Card** kfpSTihpd — https://framer.com/m/Supply-Card-HPzOVnEuCr8C.js@ruAa2MJo8cv0KCV9aSc7
+  - Variants: Supply Card sOJlKhZnT
+  - Properties: Artwork [image] wD7EpsAhN; Name [string] tWAKBl5i_; Description [richtext] CTr2iuHE8; Price [number] A4G1EYwo5; Category [string] e3u1XKdLd; Identifier [string] G0GMOb6IH; Unlock requirement [string] JcF59B6W8; Test string [string] FcVYNJ9Zf
+  - Events: none
+- **Button** pKhCMcq6y — https://framer.com/m/Button-88UT2J.js@F21R4ZeXkXm1dXKDE1ON
+  - Variants: Primary eiwP6z7aa; Secondary PWEXkG1o6; Small LS_pwPr0h; Disabled JX7jpWXPg; Primary Hover wnXmoSNxr (hover); Primary Pressed vZD1RaarT (pressed); Secondary Hover oPrH4SZdU (hover); Secondary Pressed bTiluTSWm (pressed); Small Hover Dc348a7Kc (hover); Small Pressed FWG5kAcDY (pressed)
+  - Properties: Label [string] Tp7tzfGer; Link [link] RRAsvRf5A
+  - Events: none
+- **Hotspot** HonWmE8iR — https://framer.com/m/Hotspot-5EttcW.js@hZssgbtVbPKlnBwEJ8b1
+  - Variants: Idle usKtsRAQ6; Active k1u9DouVs; Idle Hover sEbrkrdr_ (hover); Guided C6pG8zt7V; Guided Hover G50OFrx_w (hover); Locked r1mLQTIr2; Locked Hover nS8LRjC5u (hover); Locked Active gl7SQlja4
+  - Properties: Label [string] DkV418Raz; Detail [string] zYymB7g3p; Link [link] ioUutr3g6
+  - Events: none
+- **Tutorial Card** zc2RhEsXo — https://framer.com/m/Tutorial-Card-4wQtEc.js@WtdpxqZ89waY0nwtOFMJ
+  - Variants: Tutorial Card x8gOyMmvv
+  - Properties: Eyebrow [string] w2JMDHG9n; Step Name [string] wfXx1Q71i; Instructions [richtext] SFOTWtuSg; Hint [string] qLkQA5H8U
+  - Events: none
+- **Scene** uSDcewJOm — https://framer.com/m/Scene-SuYUhr.js@FNmFV6cDpN6nZhfYOXUY
+  - Variants: Key Frame 1 KA8u_IpSt; Key Frame 2 NKvtwanwL; Variant 3 xaHAkRGL9; Variant 4 glwBvKAHE; Variant 5 odX_cjjKO
+  - Properties: none
+  - Events: none
+- **Product Card** raqUYkvB5 — https://framer.com/m/Product-Card-vYo7CW.js@XDe90cEQp6mpUKoQgtJi
+  - Variants: Default nrQ70iPXt
+  - Properties: Artwork [image] XzGAmRl1o; Name [string] zGvk4g2la; Category [string] RbtSTlltU; Shade [string] uBIxcXIkv; Finish [string] skGZ5S86k; Description [string] Y9MR8ilE7; Keywords [string] fGa_JE0Xd; Price [number] NYbHDuKLc; Stock [number] CJpvHVrbm
+  - Events: none
+- **Pill** XS5rojku7 — https://framer.com/m/Pill-Tsbm6K.js@YCZLr8UiVVo0muulrm0K
+  - Variants: Neutral q2CQPQMWX; Highlight VBn3sgnyR
+  - Properties: Label [string] WqRSQBgUW
+  - Events: none
+- **Color Swatch** BeggQxYWT — https://framer.com/m/Color-Swatch-fwymyK.js@t0e580B9OQrGTggkOqKg
+  - Variants: Default OylAFB7b1
+  - Properties: Color [color] quyUDRjnc; Name [string] XUxoJUZm8; Hex [string] m0gI9GdU7
+  - Events: none
+
+### CMS collections
+- **Customers** x8_FC9rz0 — 3 items — fields: Customer Name [string] oFWBNf3hB; Customer Identifier [slug] Rrs0Akzkb; Gameplay Role [enum] WiGmUB3Tp; Character Artwork [image] KxKR9jeJR; Personality [string] FRbvZWltD; Dialogue [richtext] aVrXqwbau; Preferred Aesthetic [string] k3QOAEoO2; Happy Dialogue [richtext] YnY8D2GVr; Unhappy Dialogue [richtext] jNdZK_tSy
+- **Products** nMa68AQus — 12 items — fields: Product name [string] UsBr_9YGF; Product Identifier [slug] x4qxzEk81; Product artwork [image] Stbhrew_0; Category [enum] aq0lmU9ku; Shade [string] GV0OFm0Ek; Finish [string] DeCvUFmqt; Product Description [string] lRU6vtmdU; Keyword tags [string] dCG5vR7TW; Item price [number] tp2vkNOQC; Stock quantity [number] VwxNtTzog
+- **Customer Scenarios** aoDJhDXeB — 3 items — fields: Scenario name [string] EzR0Dhzrp; Customer [collectionreference] AFbI6oReT; Scenario Identifier [slug] ZulGoSfkS; Customer Request [richtext] ZiIGqIi_Z; Desired finish [string] EjA04Ym2W; Matching keywords [string] gE3LxRPpA; product match [multicollectionreference] WndYaidY_; Reward [number] kY9GGMt0W; Hint [richtext] iHmR2ZxTa; Success message [richtext] TM0JvFf2a; Failure Message [richtext] aUWDX_RkS; Maximum Intensity [number] pBqueOZ_u
+- **Tutorial Steps** teNHtAl0_ — 8 items — fields: Step name [string] YziM1w83L; Step identifier [slug] gkam1CB6M; Step number [number] k_pWj57XT; Instructions [richtext] BhAZxB2TI; Target object [string] ApC9UaoYs; Room [collectionreference] XvbnqyeXh; Completion condition [string] RJYmEkaDv; Recovery hint [string] EDYDqV3AL
+- **Supplies** o5VOFTTJI — 9 items — fields: Supply name [string] UO7UP0XOY; Supply identifier [slug] AyGCImcuk; Supply artwork [image] QuGTpJXZ7; Category [enum] l7YdgUHZ_; Description [richtext] IaqNwfUna; Price [number] NY3Re86TZ; Unlock requirement [string] B_LtvBVQI; Related room [collectionreference] Cvya4hfoT
+- **Rooms** vb3YdJccI — 3 items — fields: Room name [string] lfSTOBk_3; Room identifier [slug] wyIuZ1IWe; Room artwork [image] nGTQP__BW; What players can do there [richtext] p4zFmv_wR; Unlock requirement [string] FNuk8Ee4m; Page path [string] dpiEkeEXT
+
+### Code override assignments (98)
+- `codeFile/FJdBpS_:withFilterAll` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withFilterFormulation` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withFilterGardening` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withFilterMerchandise` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withFormulationSection` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withGardeningSection` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withMerchandiseSection` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withNoSupplySelected` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withShopClosed` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withShopOpen` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withShopRoom` × 2 — /supplies-shop, /garden-studio
+- `codeFile/FJdBpS_:withSupplyAvailable` × 2 — /supplies-shop, component:Supply Card
+- `codeFile/FJdBpS_:withSupplyCard` × 3 — /supplies-shop
+- `codeFile/FJdBpS_:withSupplyComingSoon` × 2 — /supplies-shop, component:Supply Card
+- `codeFile/FJdBpS_:withSupplyDetail` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withSupplyLocked` × 2 — /supplies-shop, component:Supply Card
+- `codeFile/FJdBpS_:withSupplyRequirement` × 1 — /supplies-shop
+- `codeFile/GUa2D6U:withApplyMakeup` × 1 — /makeup-try-on
+- `codeFile/GUa2D6U:withFinishApplication` × 1 — /makeup-try-on
+- `codeFile/GUa2D6U:withGameProduct` × 1 — /makeup-try-on
+- `codeFile/GUa2D6U:withIntensityControl` × 1 — /makeup-try-on
+- `codeFile/GUa2D6U:withReset` × 1 — /makeup-try-on
+- `codeFile/GUa2D6U:withSubmitLook` × 1 — /makeup-try-on
+- `codeFile/GUa2D6U:withUndo` × 1 — /makeup-try-on
+- `codeFile/PFQPVYp:withAcceptRequest` × 1 — /customer-request
+- `codeFile/PFQPVYp:withBrowseProducts` × 1 — /customer-request
+- `codeFile/PFQPVYp:withContinueDialogue` × 1 — /customer-request
+- `codeFile/PFQPVYp:withDialogueActions` × 1 — /customer-request
+- `codeFile/PFQPVYp:withDialogueBox` × 1 — /customer-request
+- `codeFile/PFQPVYp:withDialogueDot1` × 1 — /customer-request
+- `codeFile/PFQPVYp:withDialogueDot2` × 1 — /customer-request
+- `codeFile/PFQPVYp:withIntroLine` × 1 — /customer-request
+- `codeFile/PFQPVYp:withReplayDialogue` × 1 — /customer-request
+- `codeFile/PFQPVYp:withRequestAccepted` × 2 — /customer-request
+- `codeFile/PFQPVYp:withRequestAcceptedNote` × 1 — /makeup-try-on
+- `codeFile/PFQPVYp:withRequestDataIssue` × 1 — /customer-request
+- `codeFile/PFQPVYp:withRequestDetails` × 1 — /customer-request
+- `codeFile/PFQPVYp:withRequestEmptyState` × 1 — /customer-request
+- `codeFile/PFQPVYp:withRequestLine` × 1 — /customer-request
+- `codeFile/PFQPVYp:withRequestNotAccepted` × 1 — /makeup-try-on
+- `codeFile/PFQPVYp:withRequestScenario` × 1 — /customer-request
+- `codeFile/PFQPVYp:withRequestTutorialStep` × 1 — /customer-request
+- `codeFile/PFQPVYp:withReviewActions` × 1 — /customer-request
+- `codeFile/VPyMrng:withLedgerProduct` × 1 — /store-ledger
+- `codeFile/VPyMrng:withLedgerScenario` × 2 — /store-ledger, /supplies-shop
+- `codeFile/VPyMrng:withRoomLocked` × 1 — /store-ledger
+- `codeFile/VPyMrng:withRoomUnlocked` × 1 — /store-ledger
+- `codeFile/VPyMrng:withTutorialComplete` × 1 — /store-ledger
+- `codeFile/VPyMrng:withTutorialInProgress` × 1 — /store-ledger
+- `codeFile/VPyMrng:withTutorialNotStarted` × 1 — /store-ledger
+- `codeFile/VPyMrng:withTutorialSkipped` × 1 — /store-ledger
+- `codeFile/c3xR5WW:withGardenClosed` × 1 — /garden-studio
+- `codeFile/c3xR5WW:withGardenOpen` × 1 — /garden-studio
+- `codeFile/c3xR5WW:withGardenSupply` × 1 — /garden-studio
+- `codeFile/mmMerdU:withEmptyStateWhenNoParam` × 1 — /makeup-try-on
+- `codeFile/mmMerdU:withSelectedProductMatch` × 1 — /makeup-try-on
+- `codeFile/mmMerdU:withTryOnLink` × 1 — /products/:nMa68AQus
+- `codeFile/wx0b7hK:withTitleLogoFloat` × 3 — /
+- `codeFile/xNDNQcW:withBackToTryOn` × 1 — /customer-outcome
+- `codeFile/xNDNQcW:withChooseAnotherProduct` × 2 — /customer-outcome
+- `codeFile/xNDNQcW:withContinueToFlagship` × 1 — /customer-outcome
+- `codeFile/xNDNQcW:withOutcomeEmptyState` × 1 — /customer-outcome
+- `codeFile/xNDNQcW:withOutcomeGate` × 1 — /customer-outcome
+- `codeFile/xNDNQcW:withOutcomeProduct` × 1 — /customer-outcome
+- `codeFile/xNDNQcW:withOutcomeReady` × 1 — /customer-outcome
+- `codeFile/xNDNQcW:withOutcomeScenario` × 1 — /customer-outcome
+- `codeFile/xNDNQcW:withRetryLook` × 1 — /customer-outcome
+- `codeFile/xNDNQcW:withShowOnFailure` × 4 — /customer-outcome
+- `codeFile/xNDNQcW:withShowOnSuccess` × 4 — /customer-outcome
+- `codeFile/z9OL2dA:withMakeupStationNeedsProduct` × 1 — /flagship-store
+- `codeFile/z9OL2dA:withMakeupStationReady` × 1 — /flagship-store
+- `codeFile/z9OL2dA:withProductShelf` × 1 — /flagship-store
+- `codeFile/z9OL2dA:withRoomEntranceLocked` × 2 — /flagship-store
+- `codeFile/z9OL2dA:withRoomEntranceUnlocked` × 2 — /flagship-store
+- `codeFile/z9OL2dA:withServiceBell` × 1 — /flagship-store
+- `codeFile/z9OL2dA:withSkipTutorial` × 1 — component:Tutorial Card
+- `codeFile/z9OL2dA:withStoreLedger` × 1 — /flagship-store
+- `codeFile/z9OL2dA:withStoreProductData` × 1 — /flagship-store
+- `codeFile/z9OL2dA:withTutorialStep` × 1 — /flagship-store
+
+
+## pearl-glade (d6143lp1n)
+Exported 2026-12-10T05:46:24.860Z. Code files: 68.
+
+### Pages
+- `/convex-check` DQcCM95gn — breakpoints: Desktop m1xQKOTyV
+- `/component-library` j8f1oseG5 — breakpoints: Desktop PVnQY1_KM
+- `/` augiA20Il — breakpoints: Desktop WQLkyLRf1, Tablet KXp2Gw5MX, Phone pqwvdFqKt
+- `/avatar-customization` ofUX2x94i — breakpoints: Desktop UV1BAdcL2
+- `/flagship-store` OMDsXDAuC — breakpoints: Desktop NGVZ4XE4b
+- `/customer-request` gOwb7HoLz — breakpoints: Desktop ysPMrVpdi
+- `/products` xdFsVSNcy — breakpoints: Desktop a8fBba9Hz
+- `/makeup-try-on` fnN5sr5I5 — breakpoints: Desktop mZ2OkPXMx
+- `/customer-outcome` beaG0QcXc — breakpoints: Desktop jQrU9AcEU
+- `/store-ledger` ut87GCnFD — breakpoints: Desktop AWw98fEH3
+- `/supplies-shop` xPf3TU75I — breakpoints: Desktop KQAyQ79ja
+- `/garden-studio` c5Hd5q8xu — breakpoints: Desktop hDhDAhX6E
+- `/products/:nMa68AQus` eb5fShzeO — breakpoints: Desktop IIJsymgIx
+- `/customer-scenarios/:aoDJhDXeB` h8Mglbr7c — breakpoints: Desktop UokzasVDS
+- `/customers/:x8_FC9rz0` usbmVKTrG — breakpoints: Desktop Ixa3XvHlv
+- `/tutorial-steps/:teNHtAl0_` hwdmsAJXX — breakpoints: Desktop vGkNZllPm
+
+### Components
+- **Outcome Card** PZg0kdHyX — https://framer.com/m/Outcome-Card-b4BrdogMCB6T.js@8KmM10lxYQw20KjK2O89
+  - Variants: Accepted Ck4hS5qiy; Rejected IMsElgEmj; Saving GexPO3q9k; Failed zufGsGhBP
+  - Properties: Heading [string] pAwZ4bBIb; Customer Name [string] b9Hl5OqHW; Customer Dialogue [string] C8hkgqFX5; Reason Label [string] IfczW206T; Reward Amount [number] Sa8rkKlWr; Reward Status [string] bdM7Br6la; Status Message [string] UyrLQfpz_; Primary Label [string] EHONwlHRi; Primary Link [link] ipmPm7CSz; Secondary Label [string] BuQXY7LUt; Secondary Link [link] cGBYx76f4
+  - Events: On Primary Click gOQ2mawId; On Secondary Click A6SZAPvGN
+- **Supply Card** kfpSTihpd — https://framer.com/m/Supply-Card-HPzOVnEuCr8C.js@ItcvideieBuX2YnewZfQ
+  - Variants: Available sOJlKhZnT; Locked GdfbtbmOS; Not Enough Currency nTG4iKLia; Coming Soon pHPwmlBMx
+  - Properties: Artwork [image] wD7EpsAhN; Name [string] tWAKBl5i_; Description [richtext] CTr2iuHE8; Price [number] A4G1EYwo5; Category [string] e3u1XKdLd; Identifier [string] G0GMOb6IH; Unlock requirement [string] JcF59B6W8; Test string [string] FcVYNJ9Zf; Status Note [string] XnwkMXgyL
+  - Events: none
+- **Button** pKhCMcq6y — https://framer.com/m/Button-88UT2J.js@oKH9CaSyaBP6md8Jzp2i
+  - Variants: Primary eiwP6z7aa; Secondary PWEXkG1o6; Small LS_pwPr0h; Disabled JX7jpWXPg; Primary Hover wnXmoSNxr (hover); Primary Pressed vZD1RaarT (pressed); Secondary Hover oPrH4SZdU (hover); Secondary Pressed bTiluTSWm (pressed); Small Hover Dc348a7Kc (hover); Small Pressed FWG5kAcDY (pressed)
+  - Properties: Label [string] Tp7tzfGer; Link [link] RRAsvRf5A
+  - Events: Click hUnhLXbjn
+- **Hotspot** HonWmE8iR — https://framer.com/m/Hotspot-5EttcW.js@nO7rXFscjMjF2EiplnHd
+  - Variants: Idle usKtsRAQ6; Active k1u9DouVs; Idle Hover sEbrkrdr_ (hover); Guided C6pG8zt7V; Guided Hover G50OFrx_w (hover); Locked r1mLQTIr2; Locked Hover nS8LRjC5u (hover); Locked Active gl7SQlja4
+  - Properties: Label [string] DkV418Raz; Detail [string] zYymB7g3p; Link [link] ioUutr3g6
+  - Events: Click Zn3StDBsB
+- **Tutorial Card** zc2RhEsXo — https://framer.com/m/Tutorial-Card-4wQtEc.js@HS1QX1wHBG57Rg2dK6iU
+  - Variants: Tutorial Card x8gOyMmvv
+  - Properties: Eyebrow [string] w2JMDHG9n; Step Name [string] wfXx1Q71i; Instructions [richtext] SFOTWtuSg; Hint [string] qLkQA5H8U
+  - Events: none
+- **Scene** uSDcewJOm — https://framer.com/m/Scene-SuYUhr.js@FNmFV6cDpN6nZhfYOXUY
+  - Variants: Key Frame 1 KA8u_IpSt; Key Frame 2 NKvtwanwL; Variant 3 xaHAkRGL9; Variant 4 glwBvKAHE; Variant 5 odX_cjjKO
+  - Properties: none
+  - Events: none
+- **Product Card** raqUYkvB5 — https://framer.com/m/Product-Card-vYo7CW.js@fv7qXhJO4HC7pCTGelJh
+  - Variants: Default nrQ70iPXt
+  - Properties: Artwork [image] XzGAmRl1o; Name [string] zGvk4g2la; Category [string] RbtSTlltU; Shade [string] uBIxcXIkv; Finish [string] skGZ5S86k; Description [string] Y9MR8ilE7; Keywords [string] fGa_JE0Xd; Price [number] NYbHDuKLc; Stock [number] CJpvHVrbm
+  - Events: none
+- **Pill** XS5rojku7 — https://framer.com/m/Pill-Tsbm6K.js@cP6HtUyXm4uQQaNLBUB8
+  - Variants: Neutral q2CQPQMWX; Highlight VBn3sgnyR; Muted rKOS01ApO
+  - Properties: Label [string] WqRSQBgUW
+  - Events: none
+- **Color Swatch** BeggQxYWT — https://framer.com/m/Color-Swatch-fwymyK.js@t0e580B9OQrGTggkOqKg
+  - Variants: Default OylAFB7b1
+  - Properties: Color [color] quyUDRjnc; Name [string] XUxoJUZm8; Hex [string] m0gI9GdU7
+  - Events: none
+
+### CMS collections
+- **Ingredients** KEcwIPeB_ — 1 items — fields: Name [string] SElE2I3Es; Identifier [slug] ZkS5pumas; Artwork [image] gEjVZwrwD; Description [richtext] vPKKDx8AR; Grown from [collectionreference] U_814PH_F
+- **Formulas** DhPlkRRiZ — 8 items — fields: Name [string] k_Rm6oIJi; Identifier [slug] PTZmFpBMg; Product type [enum] kdej49AYk; Base product [collectionreference] mywQXEaDL; Shade name [string] BYs4ncTob; Color [color] FYtQMbh95; Ingredient [collectionreference] NvNtym5_R; Ingredient quantity [number] Ki61D3xYe
+- **Customers** x8_FC9rz0 — 3 items — fields: Customer Name [string] oFWBNf3hB; Customer Identifier [slug] Rrs0Akzkb; Gameplay Role [enum] WiGmUB3Tp; Character Artwork [image] KxKR9jeJR; Personality [string] FRbvZWltD; Dialogue [richtext] aVrXqwbau; Preferred Aesthetic [string] k3QOAEoO2; Happy Dialogue [richtext] YnY8D2GVr; Unhappy Dialogue [richtext] jNdZK_tSy
+- **Products** nMa68AQus — 12 items — fields: Product name [string] UsBr_9YGF; Product Identifier [slug] x4qxzEk81; Product artwork [image] Stbhrew_0; Category [enum] aq0lmU9ku; Shade [string] GV0OFm0Ek; Finish [string] DeCvUFmqt; Product Description [string] lRU6vtmdU; Keyword tags [string] dCG5vR7TW; Item price [number] tp2vkNOQC; Stock quantity [number] VwxNtTzog
+- **Customer Scenarios** aoDJhDXeB — 3 items — fields: Scenario name [string] EzR0Dhzrp; Customer [collectionreference] AFbI6oReT; Scenario Identifier [slug] ZulGoSfkS; Customer Request [richtext] ZiIGqIi_Z; Desired finish [string] EjA04Ym2W; Matching keywords [string] gE3LxRPpA; product match [multicollectionreference] WndYaidY_; Reward [number] kY9GGMt0W; Hint [richtext] iHmR2ZxTa; Success message [richtext] TM0JvFf2a; Failure Message [richtext] aUWDX_RkS; Maximum Intensity [number] pBqueOZ_u; Minimum Intensity [number] yDZppLd_8; Wrong Product Message [string] eJpZZcS9R; Too Intense Message [string] c0ZCLqpDT; Too Subtle Message [string] MVOqcw4Zh
+- **Tutorial Steps** teNHtAl0_ — 8 items — fields: Step name [string] YziM1w83L; Step identifier [slug] gkam1CB6M; Step number [number] k_pWj57XT; Instructions [richtext] BhAZxB2TI; Target object [string] ApC9UaoYs; Room [collectionreference] XvbnqyeXh; Completion condition [string] RJYmEkaDv; Recovery hint [string] EDYDqV3AL
+- **Supplies** o5VOFTTJI — 9 items — fields: Supply name [string] UO7UP0XOY; Supply identifier [slug] AyGCImcuk; Supply artwork [image] QuGTpJXZ7; Category [enum] l7YdgUHZ_; Description [richtext] IaqNwfUna; Price [number] NY3Re86TZ; Unlock requirement [string] B_LtvBVQI; Related room [collectionreference] Cvya4hfoT
+- **Rooms** vb3YdJccI — 3 items — fields: Room name [string] lfSTOBk_3; Room identifier [slug] wyIuZ1IWe; Room artwork [image] nGTQP__BW; What players can do there [richtext] p4zFmv_wR; Unlock requirement [string] FNuk8Ee4m; Page path [string] dpiEkeEXT
+
+### Code override assignments (112)
+- `codeFile/FJdBpS_:withFilterAll` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withFilterFormulation` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withFilterGardening` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withFilterMerchandise` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withFormulationSection` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withGardeningSection` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withMerchandiseSection` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withNoSupplySelected` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withShopClosed` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withShopOpen` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withShopRoom` × 2 — /supplies-shop, /garden-studio
+- `codeFile/FJdBpS_:withSupplyAvailable` × 5 — /supplies-shop, component:Supply Card
+- `codeFile/FJdBpS_:withSupplyCard` × 3 — /supplies-shop
+- `codeFile/FJdBpS_:withSupplyComingSoon` × 5 — /supplies-shop, component:Supply Card
+- `codeFile/FJdBpS_:withSupplyDetail` × 1 — /supplies-shop
+- `codeFile/FJdBpS_:withSupplyLocked` × 5 — /supplies-shop, component:Supply Card
+- `codeFile/FJdBpS_:withSupplyRequirement` × 1 — /supplies-shop
+- `codeFile/GUa2D6U:withApplyMakeup` × 1 — /makeup-try-on
+- `codeFile/GUa2D6U:withFinishApplication` × 1 — /makeup-try-on
+- `codeFile/GUa2D6U:withGameProduct` × 1 — /makeup-try-on
+- `codeFile/GUa2D6U:withIntensityControl` × 1 — /makeup-try-on
+- `codeFile/GUa2D6U:withReset` × 1 — /makeup-try-on
+- `codeFile/GUa2D6U:withSubmitLook` × 1 — /makeup-try-on
+- `codeFile/GUa2D6U:withUndo` × 1 — /makeup-try-on
+- `codeFile/JOzOACa:withConvexAvatarSave` × 1 — /avatar-customization
+- `codeFile/PFQPVYp:withAcceptRequest` × 1 — /customer-request
+- `codeFile/PFQPVYp:withBrowseProducts` × 1 — /customer-request
+- `codeFile/PFQPVYp:withContinueDialogue` × 1 — /customer-request
+- `codeFile/PFQPVYp:withDialogueActions` × 1 — /customer-request
+- `codeFile/PFQPVYp:withDialogueBox` × 1 — /customer-request
+- `codeFile/PFQPVYp:withDialogueDot1` × 1 — /customer-request
+- `codeFile/PFQPVYp:withDialogueDot2` × 1 — /customer-request
+- `codeFile/PFQPVYp:withIntroLine` × 1 — /customer-request
+- `codeFile/PFQPVYp:withReplayDialogue` × 1 — /customer-request
+- `codeFile/PFQPVYp:withRequestAccepted` × 2 — /customer-request
+- `codeFile/PFQPVYp:withRequestAcceptedNote` × 1 — /makeup-try-on
+- `codeFile/PFQPVYp:withRequestDataIssue` × 1 — /customer-request
+- `codeFile/PFQPVYp:withRequestDetails` × 1 — /customer-request
+- `codeFile/PFQPVYp:withRequestEmptyState` × 1 — /customer-request
+- `codeFile/PFQPVYp:withRequestLine` × 1 — /customer-request
+- `codeFile/PFQPVYp:withRequestNotAccepted` × 1 — /makeup-try-on
+- `codeFile/PFQPVYp:withRequestScenario` × 1 — /customer-request
+- `codeFile/PFQPVYp:withRequestTutorialStep` × 1 — /customer-request
+- `codeFile/PFQPVYp:withReviewActions` × 1 — /customer-request
+- `codeFile/VPyMrng:withLedgerProduct` × 1 — /store-ledger
+- `codeFile/VPyMrng:withLedgerScenario` × 2 — /store-ledger, /supplies-shop
+- `codeFile/VPyMrng:withRoomLocked` × 1 — /store-ledger
+- `codeFile/VPyMrng:withRoomUnlocked` × 1 — /store-ledger
+- `codeFile/VPyMrng:withTutorialComplete` × 1 — /store-ledger
+- `codeFile/VPyMrng:withTutorialInProgress` × 1 — /store-ledger
+- `codeFile/VPyMrng:withTutorialNotStarted` × 1 — /store-ledger
+- `codeFile/VPyMrng:withTutorialSkipped` × 1 — /store-ledger
+- `codeFile/c3xR5WW:withFormula` × 1 — /garden-studio
+- `codeFile/c3xR5WW:withGardenClosed` × 1 — /garden-studio
+- `codeFile/c3xR5WW:withGardenOpen` × 2 — /garden-studio
+- `codeFile/c3xR5WW:withGardenSupply` × 1 — /garden-studio
+- `codeFile/c3xR5WW:withIngredient` × 1 — /garden-studio
+- `codeFile/eKgCcnL:withTitleLogoFloat` × 3 — /
+- `codeFile/mmMerdU:withEmptyStateWhenNoParam` × 1 — /makeup-try-on
+- `codeFile/mmMerdU:withSelectedProductMatch` × 1 — /makeup-try-on
+- `codeFile/mmMerdU:withTryOnLink` × 1 — /products/:nMa68AQus
+- `codeFile/xNDNQcW:withBackToTryOn` × 1 — /customer-outcome
+- `codeFile/xNDNQcW:withChooseAnotherProduct` × 2 — /customer-outcome
+- `codeFile/xNDNQcW:withContinueToFlagship` × 1 — /customer-outcome
+- `codeFile/xNDNQcW:withOutcomeEmptyState` × 1 — /customer-outcome
+- `codeFile/xNDNQcW:withOutcomeGate` × 1 — /customer-outcome
+- `codeFile/xNDNQcW:withOutcomeProduct` × 1 — /customer-outcome
+- `codeFile/xNDNQcW:withOutcomeReady` × 1 — /customer-outcome
+- `codeFile/xNDNQcW:withOutcomeScenario` × 1 — /customer-outcome
+- `codeFile/xNDNQcW:withRetryLook` × 1 — /customer-outcome
+- `codeFile/xNDNQcW:withSavedRewardStatus` × 1 — /customer-outcome
+- `codeFile/xNDNQcW:withShowOnFailure` × 4 — /customer-outcome
+- `codeFile/xNDNQcW:withShowOnSuccess` × 4 — /customer-outcome
+- `codeFile/z9OL2dA:withMakeupStationNeedsProduct` × 1 — /flagship-store
+- `codeFile/z9OL2dA:withMakeupStationReady` × 1 — /flagship-store
+- `codeFile/z9OL2dA:withProductShelf` × 1 — /flagship-store
+- `codeFile/z9OL2dA:withRoomEntranceLocked` × 2 — /flagship-store
+- `codeFile/z9OL2dA:withRoomEntranceUnlocked` × 2 — /flagship-store
+- `codeFile/z9OL2dA:withServiceBell` × 1 — /flagship-store
+- `codeFile/z9OL2dA:withSkipTutorial` × 1 — component:Tutorial Card
+- `codeFile/z9OL2dA:withStoreLedger` × 1 — /flagship-store
+- `codeFile/z9OL2dA:withStoreProductData` × 1 — /flagship-store
+- `codeFile/z9OL2dA:withTutorialStep` × 1 — /flagship-store
+
+
+## Credential scan (2026-12-09)
+Patterns checked: API keys (sk-, AKIA, gh*_), JWTs, bearer tokens, `secret`/`password`/`api_key` assignments, private keys, Convex deploy keys, email addresses.
+- 1 hit: `pearl-glade/code/Game/ConvexConnection.tsx:24`, which is the public Convex **client** URL for the dev deployment. It is sent to every browser by design and is already present in `framer-code/`. Not a secret.
+- No other credentials or email addresses found. No `.env` files are included.

@@ -1,0 +1,177 @@
+{
+ "files": {
+  "added": [
+   "Overrides/AvatarOverrides.tsx"
+  ],
+  "removed": [],
+  "changed": [
+   "Game/PlayerProfile.tsx"
+  ]
+ },
+ "pages": {
+  "added": [],
+  "removed": [],
+  "renamed": []
+ },
+ "nodes": {
+  "addedCount": 184,
+  "removedCount": 3,
+  "changedCount": 27,
+  "addedRoots": [
+   "/component-library | /Component Library/Desktop/Library Content/Canvas Components/Section / Supply Card/Supply Card/Examples/Supply Card / Locked | ComponentInstanceNode | ViFbnbIY2",
+   "/component-library | /Component Library/Desktop/Library Content/Canvas Components/Section / Supply Card/Supply Card/Examples/Supply Card / Not Enough Currency | ComponentInstanceNode | DiJpXp_bQ",
+   "/component-library | /Component Library/Desktop/Library Content/Canvas Components/Section / Supply Card/Supply Card/Examples/Supply Card / Coming Soon | ComponentInstanceNode | frE2w78yu",
+   "/component-library | /Component Library/Desktop/Library Content/Canvas Components/Section / Outcome Card | FrameNode | fky8y0Z7r",
+   "/avatar-customization | /Page/Desktop/Avatar Creator (Stage 1) | FrameNode | ARAF9sklw",
+   "design:Design | /Design/Components/Pixel Window (original) | FrameNode | K7m0axDR_",
+   "design:Design | /Design/Components/Title Menu (original) | FrameNode | wpRnad_38",
+   "component:Outcome Card | /Outcome Card | ComponentNode | PZg0kdHyX",
+   "component:Supply Card | /Supply Card/Available/Info/Status Note | RichTextNode | R5rDoXRBa",
+   "component:Supply Card | /Supply Card/Available/Footer/Status/State Pill | ComponentInstanceNode | IuFpK_or0",
+   "component:Supply Card | /Supply Card/Locked | FrameNode | GdfbtbmOS",
+   "component:Supply Card | /Supply Card/Not Enough Currency | FrameNode | nTG4iKLia",
+   "component:Supply Card | /Supply Card/Coming Soon | FrameNode | pHPwmlBMx",
+   "component:Pill | /Pill/Muted | FrameNode | rKOS01ApO"
+  ],
+  "removedRoots": [
+   "/avatar-customization | /Page/Desktop/Coming Soon (temporary placeholder) | FrameNode | HtwdiF_ks"
+  ],
+  "changed": [
+   "/component-library | /Component Library/Desktop/Library Content/Canvas Components/Section / Supply Card/Supply Card/Examples | FrameNode | props | prxJV2Nfv",
+   "/component-library | /Component Library/Desktop/Library Content/Canvas Components/Section / Supply Card/Supply Card/Examples/ComponentInstanceNode | ComponentInstanceNode | props | nKDcX8icl",
+   "/supplies-shop | /Page/Desktop/Supplies Shop/Content/Shop Floor/Catalog/Gardening Section/Supplies (Gardening)/Supply Card | ComponentInstanceNode | props | ckrgmIi3h",
+   "/supplies-shop | /Page/Desktop/Supplies Shop/Content/Shop Floor/Catalog/Formulation Recipes Section/Supplies (Formulation Recipes)/Supply Card | ComponentInstanceNode | props | AvQ5261KK",
+   "/supplies-shop | /Page/Desktop/Supplies Shop/Content/Shop Floor/Catalog/Merchandise Design Section/Supplies (Merchandise Design)/Supply Card | ComponentInstanceNode | props | aHlETAQEJ",
+   "design:Design | /Design/Components/Supply Card/Examples/ComponentInstanceNode | ComponentInstanceNode | props | goX6JTSrh",
+   "component:Supply Card | /Supply Card | ComponentNode | props | kfpSTihpd",
+   "component:Supply Card | /Supply Card/Available | FrameNode | props | sOJlKhZnT",
+   "component:Button | /Button | ComponentNode | props | pKhCMcq6y",
+   "component:Button | /Button/Primary | FrameNode | props | eiwP6z7aa",
+   "component:Button | /Button/Secondary | FrameNode | props | PWEXkG1o6",
+   "component:Button | /Button/Small | FrameNode | props | LS_pwPr0h",
+   "component:Button | /Button/Primary Hover | FrameNode | props | wnXmoSNxr",
+   "component:Button | /Button/Primary Pressed | FrameNode | props | vZD1RaarT",
+   "component:Button | /Button/Secondary Hover | FrameNode | props | oPrH4SZdU",
+   "component:Button | /Button/Secondary Pressed | FrameNode | props | bTiluTSWm",
+   "component:Button | /Button/Small Hover | FrameNode | props | Dc348a7Kc",
+   "component:Button | /Button/Small Pressed | FrameNode | props | FWG5kAcDY",
+   "component:Hotspot | /Hotspot | ComponentNode | props | HonWmE8iR",
+   "component:Hotspot | /Hotspot/Idle | FrameNode | props | usKtsRAQ6",
+   "component:Hotspot | /Hotspot/Active | FrameNode | props | k1u9DouVs",
+   "component:Hotspot | /Hotspot/Idle Hover | FrameNode | props | sEbrkrdr_",
+   "component:Hotspot | /Hotspot/Guided | FrameNode | props | C6pG8zt7V",
+   "component:Hotspot | /Hotspot/Guided Hover | FrameNode | props | G50OFrx_w",
+   "component:Hotspot | /Hotspot/Locked | FrameNode | props | r1mLQTIr2",
+   "component:Hotspot | /Hotspot/Locked Hover | FrameNode | props | nS8LRjC5u",
+   "component:Hotspot | /Hotspot/Locked Active | FrameNode | props | gl7SQlja4"
+  ]
+ },
+ "components": {
+  "added": [
+   "Outcome Card PZg0kdHyX"
+  ],
+  "removed": [],
+  "changed": [
+   "Supply Card kfpSTihpd: +variant Available sOJlKhZnT; +variant Locked GdfbtbmOS; +variant Not Enough Currency nTG4iKLia; +variant Coming Soon pHPwmlBMx; -variant Supply Card sOJlKhZnT; +var XnwkMXgyL:Status Note:string",
+   "Button pKhCMcq6y: +var hUnhLXbjn:Click:eventhandler",
+   "Hotspot HonWmE8iR: +var Zn3StDBsB:Click:eventhandler",
+   "Pill XS5rojku7: +variant Muted rKOS01ApO"
+  ]
+ },
+ "collections": {
+  "added": [],
+  "removed": [],
+  "changed": [
+   {
+    "name": "Customer Scenarios",
+    "id": "aoDJhDXeB",
+    "diffs": [
+     "+field Minimum Intensity yDZppLd_8 (number)",
+     "+field Wrong Product Message eJpZZcS9R (string)",
+     "+field Too Intense Message c0ZCLqpDT (string)",
+     "+field Too Subtle Message MVOqcw4Zh (string)",
+     "item oNQJUklF0 Minimum Intensity: null -> 15",
+     "item oNQJUklF0 Wrong Product Message: null -> \"That's lovely, but I don't think it's quite what I need for my everyday routine",
+     "item oNQJUklF0 Too Intense Message: null -> \"Hmm, I think this might be a little too bold for me. Could we try something sof",
+     "item oNQJUklF0 Too Subtle Message: null -> \"I'd love just a little more color! Nothing too dramatic, just enough to brighte",
+     "item ZuYk77N1v Minimum Intensity: null -> 67",
+     "item ZuYk77N1v Wrong Product Message: null -> \"Let's try something a little more playful! Do you have a blush or lip product t",
+     "item ZuYk77N1v Too Intense Message: null -> \"Okay, even I have my limits! Maybe we could dial it back just a tiny bit?\"",
+     "item ZuYk77N1v Too Subtle Message: null -> \"It's cute, but don't be afraid to go a little wild! Let's build up the color so",
+     "item AK0Lowbtj Minimum Intensity: null -> 34",
+     "item AK0Lowbtj Wrong Product Message: null -> \"I appreciate the suggestion, but I was hoping for something that would give me ",
+     "item AK0Lowbtj Too Intense Message: null -> \"It's lovely, but a touch heavier than I had imagined. Could we soften the appli",
+     "item AK0Lowbtj Too Subtle Message: null -> \"It's a beautiful start. I think a little more definition would really bring the"
+    ]
+   }
+  ]
+ },
+ "tokens": {
+  "added": [],
+  "removed": [],
+  "changed": []
+ },
+ "textStyles": {
+  "added": [],
+  "removed": [],
+  "changed": []
+ },
+ "oi": {
+  "added": [
+   "instance kfpSTihpd @ /component-library /Component Library/Desktop/Library Content/Canvas Components/Section / Supply Card/Supply Card/Examples/Supply Card / Locked (ViFbnbIY2)",
+   "instance kfpSTihpd @ /component-library /Component Library/Desktop/Library Content/Canvas Components/Section / Supply Card/Supply Card/Examples/Supply Card / Not Enough Currency (DiJpXp_bQ)",
+   "instance kfpSTihpd @ /component-library /Component Library/Desktop/Library Content/Canvas Components/Section / Supply Card/Supply Card/Examples/Supply Card / Coming Soon (frE2w78yu)",
+   "instance PZg0kdHyX @ /component-library /Component Library/Desktop/Library Content/Canvas Components/Section / Outcome Card/Outcome Card/Examples/Outcome Card / Accepted (igiMLaS_7)",
+   "instance PZg0kdHyX @ /component-library /Component Library/Desktop/Library Content/Canvas Components/Section / Outcome Card/Outcome Card/Examples/Outcome Card / Rejected (hpO0LmBCb)",
+   "instance PZg0kdHyX @ /component-library /Component Library/Desktop/Library Content/Canvas Components/Section / Outcome Card/Outcome Card/Examples/Outcome Card / Saving (UkU0B2wVp)",
+   "instance PZg0kdHyX @ /component-library /Component Library/Desktop/Library Content/Canvas Components/Section / Outcome Card/Outcome Card/Examples/Outcome Card / Failed (vTjFRQEwq)",
+   "override codeFile/JOzOACa:withConvexAvatarSave @ /avatar-customization /Page/Desktop/Avatar Creator (Stage 1)/Avatar Creator (ijyfTeaRK)",
+   "instance codeFile/qh4kmJc:default @ /avatar-customization /Page/Desktop/Avatar Creator (Stage 1)/Avatar Creator (ijyfTeaRK)",
+   "instance codeFile/Ffyktdo:default @ design:Design /Design/Components/Pixel Window (original)/Examples/Pixel Window (RUw63BNr9)",
+   "instance codeFile/mY1biTA:default @ design:Design /Design/Components/Title Menu (original)/Examples/Title Menu (wide) (KMY_8cNfI)",
+   "instance codeFile/mY1biTA:default @ design:Design /Design/Components/Title Menu (original)/Examples/Title Menu (stacked, phone) (Co817W_cj)",
+   "instance XS5rojku7 @ component:Outcome Card /Outcome Card/Accepted/Title Bar/Status Pill (K_KBAfxzd)",
+   "instance pKhCMcq6y @ component:Outcome Card /Outcome Card/Accepted/Body/Actions/Primary Action (pdC_OLy8k)",
+   "instance pKhCMcq6y @ component:Outcome Card /Outcome Card/Accepted/Body/Actions/Secondary Action (PMzBfMt7H)",
+   "instance XS5rojku7 @ component:Outcome Card /Outcome Card/Rejected/Title Bar/Status Pill (IMsElgEmjK_KBAfxzd)",
+   "instance pKhCMcq6y @ component:Outcome Card /Outcome Card/Rejected/Body/Actions/Primary Action (IMsElgEmjpdC_OLy8k)",
+   "instance pKhCMcq6y @ component:Outcome Card /Outcome Card/Rejected/Body/Actions/Secondary Action (IMsElgEmjPMzBfMt7H)",
+   "instance XS5rojku7 @ component:Outcome Card /Outcome Card/Saving/Title Bar/Status Pill (GexPO3q9kK_KBAfxzd)",
+   "instance pKhCMcq6y @ component:Outcome Card /Outcome Card/Saving/Body/Actions/Primary Action (GexPO3q9kpdC_OLy8k)",
+   "instance pKhCMcq6y @ component:Outcome Card /Outcome Card/Saving/Body/Actions/Secondary Action (GexPO3q9kPMzBfMt7H)",
+   "instance XS5rojku7 @ component:Outcome Card /Outcome Card/Failed/Title Bar/Status Pill (zufGsGhBPK_KBAfxzd)",
+   "instance pKhCMcq6y @ component:Outcome Card /Outcome Card/Failed/Body/Actions/Primary Action (zufGsGhBPpdC_OLy8k)",
+   "instance pKhCMcq6y @ component:Outcome Card /Outcome Card/Failed/Body/Actions/Secondary Action (zufGsGhBPPMzBfMt7H)",
+   "instance XS5rojku7 @ component:Supply Card /Supply Card/Available/Footer/Status/State Pill (IuFpK_or0)",
+   "instance XS5rojku7 @ component:Supply Card /Supply Card/Locked/Artwork/Category Pill (GdfbtbmOSHauJoBmoT)",
+   "override codeFile/FJdBpS_:withSupplyAvailable @ component:Supply Card /Supply Card/Locked/Footer/Status/Available Badge (GdfbtbmOSZdiE4hP_9)",
+   "instance XS5rojku7 @ component:Supply Card /Supply Card/Locked/Footer/Status/Available Badge (GdfbtbmOSZdiE4hP_9)",
+   "override codeFile/FJdBpS_:withSupplyLocked @ component:Supply Card /Supply Card/Locked/Footer/Status/Locked Badge (GdfbtbmOShNtq_fhds)",
+   "instance XS5rojku7 @ component:Supply Card /Supply Card/Locked/Footer/Status/Locked Badge (GdfbtbmOShNtq_fhds)",
+   "override codeFile/FJdBpS_:withSupplyComingSoon @ component:Supply Card /Supply Card/Locked/Footer/Status/Coming soon Badge (GdfbtbmOSVDcSsNM4_)",
+   "instance XS5rojku7 @ component:Supply Card /Supply Card/Locked/Footer/Status/Coming soon Badge (GdfbtbmOSVDcSsNM4_)",
+   "instance XS5rojku7 @ component:Supply Card /Supply Card/Locked/Footer/Status/State Pill (GdfbtbmOSIuFpK_or0)",
+   "instance XS5rojku7 @ component:Supply Card /Supply Card/Not Enough Currency/Artwork/Category Pill (nTG4iKLiaHauJoBmoT)",
+   "override codeFile/FJdBpS_:withSupplyAvailable @ component:Supply Card /Supply Card/Not Enough Currency/Footer/Status/Available Badge (nTG4iKLiaZdiE4hP_9)",
+   "instance XS5rojku7 @ component:Supply Card /Supply Card/Not Enough Currency/Footer/Status/Available Badge (nTG4iKLiaZdiE4hP_9)",
+   "override codeFile/FJdBpS_:withSupplyLocked @ component:Supply Card /Supply Card/Not Enough Currency/Footer/Status/Locked Badge (nTG4iKLiahNtq_fhds)",
+   "instance XS5rojku7 @ component:Supply Card /Supply Card/Not Enough Currency/Footer/Status/Locked Badge (nTG4iKLiahNtq_fhds)",
+   "override codeFile/FJdBpS_:withSupplyComingSoon @ component:Supply Card /Supply Card/Not Enough Currency/Footer/Status/Coming soon Badge (nTG4iKLiaVDcSsNM4_)",
+   "instance XS5rojku7 @ component:Supply Card /Supply Card/Not Enough Currency/Footer/Status/Coming soon Badge (nTG4iKLiaVDcSsNM4_)",
+   "instance XS5rojku7 @ component:Supply Card /Supply Card/Not Enough Currency/Footer/Status/State Pill (nTG4iKLiaIuFpK_or0)",
+   "instance XS5rojku7 @ component:Supply Card /Supply Card/Coming Soon/Artwork/Category Pill (pHPwmlBMxHauJoBmoT)",
+   "override codeFile/FJdBpS_:withSupplyAvailable @ component:Supply Card /Supply Card/Coming Soon/Footer/Status/Available Badge (pHPwmlBMxZdiE4hP_9)",
+   "instance XS5rojku7 @ component:Supply Card /Supply Card/Coming Soon/Footer/Status/Available Badge (pHPwmlBMxZdiE4hP_9)",
+   "override codeFile/FJdBpS_:withSupplyLocked @ component:Supply Card /Supply Card/Coming Soon/Footer/Status/Locked Badge (pHPwmlBMxhNtq_fhds)",
+   "instance XS5rojku7 @ component:Supply Card /Supply Card/Coming Soon/Footer/Status/Locked Badge (pHPwmlBMxhNtq_fhds)",
+   "override codeFile/FJdBpS_:withSupplyComingSoon @ component:Supply Card /Supply Card/Coming Soon/Footer/Status/Coming soon Badge (pHPwmlBMxVDcSsNM4_)",
+   "instance XS5rojku7 @ component:Supply Card /Supply Card/Coming Soon/Footer/Status/Coming soon Badge (pHPwmlBMxVDcSsNM4_)",
+   "instance XS5rojku7 @ component:Supply Card /Supply Card/Coming Soon/Footer/Status/State Pill (pHPwmlBMxIuFpK_or0)"
+  ],
+  "removed": [
+   "instance codeFile/sB4WCHO:default @ /avatar-customization /Page/Desktop/Coming Soon (temporary placeholder)/Coming Soon Window (aUBJfty5x)",
+   "instance codeFile/hOgtfIY:default @ /avatar-customization /Page/Desktop/Coming Soon (temporary placeholder)/Back to Title (iDiUSigTY)"
+  ],
+  "changed": []
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "files": {
+  "added": [
+   "Components/ChoiceTile.tsx",
+   "Components/ConfirmPrompt.tsx",
+   "Components/ConvexStatus.tsx",
+   "Components/CreationCollection.tsx",
+   "Components/FormulationStation.tsx",
+   "Components/IngredientInventory.tsx",
+   "Components/InventoryRow.tsx",
+   "Components/PixelWindow.tsx",
+   "Components/ProgressStatus.tsx",
+   "Components/ShadeSwatch.tsx",
+   "Components/StatusCard.tsx",
+   "Components/TestingTools.tsx",
+   "Components/TitleMenu.tsx",
+   "Game/ConvexConnection.tsx",
+   "Game/DevTools.tsx",
+   "Game/Formulation.tsx",
+   "Game/GameSettings.tsx",
+   "Game/Ingredients.tsx",
+   "Game/PlayerProfile.tsx",
+   "Game/ProgressSync.tsx",
+   "Game/RewardSync.tsx",
+   "Game/TitleStatus.tsx",
+   "Overrides/TitleOverrides.tsx"
+  ],
+  "removed": [],
+  "changed": [
+   "Components/GardenGuide.tsx",
+   "Components/GardenPlot.tsx",
+   "Components/GardenSupplies.tsx",
+   "Components/LedgerBalance.tsx",
+   "Components/ProgressPreview.tsx",
+   "Components/RecommendationHistory.tsx",
+   "Components/ShopPurse.tsx",
+   "Components/SupplyInventory.tsx",
+   "Components/SupplyPurchase.tsx",
+   "Game/GardenStudio.tsx",
+   "Game/StoreProgress.tsx",
+   "Game/SuppliesShop.tsx",
+   "Overrides/CustomerOutcomeOverrides.tsx",
+   "Overrides/CustomerRequestOverrides.tsx",
+   "Overrides/FlagshipOverrides.tsx",
+   "Overrides/GardenStudioOverrides.tsx"
+  ]
+ },
+ "pages": {
+  "added": [
+   "/convex-check DQcCM95gn"
+  ],
+  "removed": [],
+  "renamed": []
+ },
+ "nodes": {
+  "addedCount": 174,
+  "removedCount": 32,
+  "changedCount": 15,
+  "addedRoots": [
+   "/convex-check | /Convex Check | WebPageNode | DQcCM95gn",
+   "/ | /Home/Desktop/Title Screen | FrameNode | A3kYjnjao",
+   "/ | /Home/Tablet | FrameNode | KXp2Gw5MX",
+   "/ | /Home/Phone | FrameNode | pqwvdFqKt",
+   "/avatar-customization | /Page/Desktop/Coming Soon (temporary placeholder) | FrameNode | HtwdiF_ks",
+   "/store-ledger | /Page/Desktop/Store Ledger/Content/Ingredients | FrameNode | CXk69z_5K",
+   "/store-ledger | /Page/Desktop/Store Ledger/Content/Your Creations | FrameNode | ecjhkRS_d",
+   "/store-ledger | /Page/Desktop/Store Ledger/Content/Saved Recommendations | FrameNode | r52zmriyl",
+   "/garden-studio | /Page/Desktop/Garden Studio/Content/Garden Floor/Sidebar/Ingredients | FrameNode | UCtvs1s61",
+   "/garden-studio | /Page/Desktop/Garden Studio/Content/Pigment Floor | FrameNode | iAGeTMga1",
+   "/garden-studio | /Page/Desktop/Garden Studio/Studio Data/Ingredients (Ingredients) | FrameNode | J73E4nIGU",
+   "/garden-studio | /Page/Desktop/Garden Studio/Studio Data/Formulas (Formulas) | FrameNode | cyrtIlrXe",
+   "design:Design | /Design/Components/Convex Status | FrameNode | rKlj9wMo4",
+   "design:Design | /Design/Components/Progress Status | FrameNode | Fozmiiddj",
+   "design:Design | /Design/Components/Inventory Row | FrameNode | FSvaOgxCY",
+   "design:Design | /Design/Components/Ingredient Inventory | FrameNode | aw51HFQlR",
+   "design:Design | /Design/Components/Status Card | FrameNode | dvnGnP7bv",
+   "design:Design | /Design/Components/Testing Tools | FrameNode | J70XN0YFm",
+   "design:Design | /Design/Components/Shade Swatch | FrameNode | PqtJ6Qa70",
+   "design:Design | /Design/Components/Choice Tile | FrameNode | y9DmsHFLU",
+   "design:Design | /Design/Components/Confirm Prompt | FrameNode | p5GIPS3LJ",
+   "design:Design | /Design/Components/Formulation Station | FrameNode | SMxpjqO1u",
+   "design:Design | /Design/Components/Creation Collection | FrameNode | GsYy6Y_2K",
+   "design:Design | /Design/Components/Pixel Window | FrameNode | PLJZhnWXL",
+   "design:Design | /Design/Components/Title Menu | FrameNode | mgknn00M_"
+  ],
+  "removedRoots": [
+   "/ | /Home/Desktop/Title Screen | FrameNode | xWNcxvVfQ",
+   "/ | /Home/Tablet | FrameNode | a9JhXxru7",
+   "/ | /Home/Phone | FrameNode | Pv8XXI7BJ",
+   "/avatar-customization | /Page/Desktop/Avatar Creator (Stage 1) | FrameNode | MEfpKSNAo",
+   "design:Design | /Design/Components/Pixel Window | FrameNode | LRfZDCOVq",
+   "design:Design | /Design/Components/Title Menu | FrameNode | y6NMp9Sju"
+  ],
+  "changed": [
+   "/component-library | /Component Library/Desktop/Library Content/Code Components/Section / Recommendation History/Recommendation History/Examples/Recommendation History | ComponentInstanceNode | props | WaZLMe0Ih",
+   "/flagship-store | /Page/Desktop/Flagship Store (Rooms)/Flagship Store Scene/Garden Studio Entrance (Rooms)/Room Entrance/Entrance (preview unlocked) | ComponentInstanceNode | props | BMPe4dcTy",
+   "/flagship-store | /Page/Desktop/Flagship Store (Rooms)/Flagship Store Scene/Supplies Shop Entrance (Rooms)/Room Entrance/Entrance (preview unlocked) | ComponentInstanceNode | props | aCuwgIOu4",
+   "/customer-outcome | /Page/Desktop/Customer Outcome/Content/Outcome (Customer Scenarios)/Outcome/Result/Reward Preview/Saved To Account/Value | RichTextNode | props | mvdPOtMoR",
+   "/store-ledger | /Page/Desktop/Store Ledger/Content/Overview/Coin Purse/Card Header/Data Source | ComponentInstanceNode | props | lU5QMS4YB",
+   "/store-ledger | /Page/Desktop/Store Ledger/Content/Overview/Store Progress/Card Header/Data Source | ComponentInstanceNode | props | nnzK1Rnxa",
+   "/store-ledger | /Page/Desktop/Store Ledger/Content/Overview/Store Progress/Rooms (Rooms)/Ledger Room/Unlocked Badge | ComponentInstanceNode | props | QID4C8y5O",
+   "/store-ledger | /Page/Desktop/Store Ledger/Content/Overview/Store Progress/Rooms Note | RichTextNode | props | ZNjzTzizD",
+   "/store-ledger | /Page/Desktop/Store Ledger/Content/Recommendation History/Recommendation History List | ComponentInstanceNode | props | T70XVET2s",
+   "/supplies-shop | /Page/Desktop/Supplies Shop/Content/Shop Window/Title Bar/Data Source | ComponentInstanceNode | props | met3E84rH",
+   "/supplies-shop | /Page/Desktop/Supplies Shop/Content/Shop Closed/Note | RichTextNode | props | J2_Uqntct",
+   "/supplies-shop | /Page/Desktop/Supplies Shop/Content/Shop Floor/Sidebar/Your Supplies/Heading/Card Title | RichTextNode | props | Hxu5M8k8r",
+   "/garden-studio | /Page/Desktop/Garden Studio/Content/Studio Window/Title Bar/Data Source | ComponentInstanceNode | props | SoUq4Jksp",
+   "/garden-studio | /Page/Desktop/Garden Studio/Content/Studio Window/Scene (Rooms)/Studio Scene/Room Info/Unlock Requirement/Note | RichTextNode | props | Jvh_OXARm",
+   "design:Design | /Design/Components/Recommendation History/Examples/Recommendation History | ComponentInstanceNode | props | XWQ9wxrZS"
+  ]
+ },
+ "components": {
+  "added": [],
+  "removed": [],
+  "changed": []
+ },
+ "collections": {
+  "added": [
+   "Ingredients KEcwIPeB_ (5 fields, 1 items)",
+   "Formulas DhPlkRRiZ (8 fields, 8 items)"
+  ],
+  "removed": [],
+  "changed": [
+   {
+    "name": "Rooms",
+    "id": "vb3YdJccI",
+    "diffs": [
+     "item JqDgfMnDP What players can do there: \"The Garden Studio is a creative environment where players c -> \"The Garden Studio is a creative environment where players can experiment with g"
+    ]
+   }
+  ]
+ },
+ "tokens": {
+  "added": [],
+  "removed": [],
+  "changed": []
+ },
+ "textStyles": {
+  "added": [],
+  "removed": [],
+  "changed": []
+ },
+ "oi": {
+  "added": [
+   "instance codeFile/uiGaTPV:default @ /convex-check /Convex Check/Desktop/Content/Convex Status (EdVmsYJC4)",
+   "instance codeFile/EVO1PhI:default @ /convex-check /Convex Check/Desktop/Content/Progress Status (E97u5hw1D)",
+   "instance codeFile/JxRpqpd:default @ /convex-check /Convex Check/Desktop/Content/Testing Tools (AXWstQW44)",
+   "override codeFile/eKgCcnL:withTitleLogoFloat @ / /Home/Desktop/Title Screen/Glossier Play Logo (ZZ2N3lLhl)",
+   "instance codeFile/Q8hQo0Y:default @ / /Home/Desktop/Title Screen/Title Menu (Q0BeTag_V)",
+   "override codeFile/eKgCcnL:withTitleLogoFloat @ / /Home/Tablet/Title Screen/Glossier Play Logo (KXp2Gw5MXZZ2N3lLhl)",
+   "instance codeFile/Q8hQo0Y:default @ / /Home/Tablet/Title Screen/Title Menu (KXp2Gw5MXQ0BeTag_V)",
+   "override codeFile/eKgCcnL:withTitleLogoFloat @ / /Home/Phone/Title Screen/Glossier Play Logo (pqwvdFqKtZZ2N3lLhl)",
+   "instance codeFile/Q8hQo0Y:default @ / /Home/Phone/Title Screen/Title Menu (pqwvdFqKtQ0BeTag_V)",
+   "instance codeFile/sB4WCHO:default @ /avatar-customization /Page/Desktop/Coming Soon (temporary placeholder)/Coming Soon Window (aUBJfty5x)",
+   "instance codeFile/hOgtfIY:default @ /avatar-customization /Page/Desktop/Coming Soon (temporary placeholder)/Back to Title (iDiUSigTY)",
+   "override codeFile/xNDNQcW:withSavedRewardStatus @ /customer-outcome /Page/Desktop/Customer Outcome/Content/Outcome (Customer Scenarios)/Outcome/Result/Reward Preview/Saved To Account/Value (mvdPOtMoR)",
+   "instance XS5rojku7 @ /store-ledger /Page/Desktop/Store Ledger/Content/Ingredients/Card Header/Data Source (d9cmRZs3B)",
+   "instance codeFile/YKIoVNz:default @ /store-ledger /Page/Desktop/Store Ledger/Content/Ingredients/Ingredient Inventory (ykAYOvhAI)",
+   "instance XS5rojku7 @ /store-ledger /Page/Desktop/Store Ledger/Content/Your Creations/Card Header/Data Source (bYVNv53n9)",
+   "instance codeFile/KwgXCgM:default @ /store-ledger /Page/Desktop/Store Ledger/Content/Your Creations/Creation Collection (vMKmVp1Nn)",
+   "instance XS5rojku7 @ /store-ledger /Page/Desktop/Store Ledger/Content/Saved Recommendations/Card Header/Data Source (POeiZMYXC)",
+   "instance codeFile/McxfFwU:default @ /store-ledger /Page/Desktop/Store Ledger/Content/Saved Recommendations/Saved Recommendation List (KwO4dzH_C)",
+   "instance codeFile/YKIoVNz:default @ /garden-studio /Page/Desktop/Garden Studio/Content/Garden Floor/Sidebar/Ingredients/Ingredient Inventory (ujmb4AWS4)",
+   "override codeFile/c3xR5WW:withGardenOpen @ /garden-studio /Page/Desktop/Garden Studio/Content/Pigment Floor (iAGeTMga1)",
+   "instance codeFile/KrxkK_d:default @ /garden-studio /Page/Desktop/Garden Studio/Content/Pigment Floor/Pigment Bench/Body/Formulation Station (VWmdOj9iz)",
+   "instance codeFile/KwgXCgM:default @ /garden-studio /Page/Desktop/Garden Studio/Content/Pigment Floor/Pigment Sidebar/Your Creations/Creation Collection (Gmo8Z01oa)",
+   "override codeFile/c3xR5WW:withIngredient @ /garden-studio /Page/Desktop/Garden Studio/Studio Data/Ingredients (Ingredients)/Ingredient (NjkarRsPp)",
+   "override codeFile/c3xR5WW:withFormula @ /garden-studio /Page/Desktop/Garden Studio/Studio Data/Formulas (Formulas)/Formula (X7Vc5SQd0)",
+   "instance codeFile/uiGaTPV:default @ design:Design /Design/Components/Convex Status/Examples/Convex Status · connected (qmP0RFmiY)",
+   "instance codeFile/uiGaTPV:default @ design:Design /Design/Components/Convex Status/Examples/Convex Status · error (PlRaf_jOD)",
+   "instance codeFile/EVO1PhI:default @ design:Design /Design/Components/Progress Status/Examples/Progress Status · synced (rNcxbQdj3)",
+   "instance codeFile/EVO1PhI:default @ design:Design /Design/Components/Progress Status/Examples/Progress Status · local-only (jY37L7rQz)",
+   "instance codeFile/EVO1PhI:default @ design:Design /Design/Components/Progress Status/Examples/Progress Status · offline (cYwDs8Rvn)",
+   "instance codeFile/he6MoZT:default @ design:Design /Design/Components/Inventory Row/Examples/Inventory Row (card) (t1sJY2ckD)",
+   "instance codeFile/he6MoZT:default @ design:Design /Design/Components/Inventory Row/Examples/Inventory Row (compact) (k2isAaWaL)",
+   "instance codeFile/YKIoVNz:default @ design:Design /Design/Components/Ingredient Inventory/Examples/Ingredient Inventory (Garden Studio) (ai9XqRrSh)",
+   "instance codeFile/YKIoVNz:default @ design:Design /Design/Components/Ingredient Inventory/Examples/Ingredient Inventory (Store Ledger) (rzkbYFRYG)",
+   "instance codeFile/lYJqh1x:default @ design:Design /Design/Components/Status Card/Examples/Status Card (Tydc_Bt5N)",
+   "instance codeFile/JxRpqpd:default @ design:Design /Design/Components/Testing Tools/Examples/Testing Tools (enabled) (HW5tTTcyN)",
+   "instance codeFile/JxRpqpd:default @ design:Design /Design/Components/Testing Tools/Examples/Testing Tools (turned off) (hKol4hJ34)",
+   "instance codeFile/f0zcQ85:default @ design:Design /Design/Components/Shade Swatch/Examples/Swatch (Petal Pink) (WrJsoMB2i)",
+   "instance codeFile/f0zcQ85:default @ design:Design /Design/Components/Shade Swatch/Examples/Swatch (Rose, selected) (pn2fKitKa)",
+   "instance codeFile/f0zcQ85:default @ design:Design /Design/Components/Shade Swatch/Examples/Swatch (Peach, large) (IToCEqfVL)",
+   "instance codeFile/f0zcQ85:default @ design:Design /Design/Components/Shade Swatch/Examples/Swatch (Berry) (KzVuLgWpM)",
+   "instance codeFile/jFibJmQ:default @ design:Design /Design/Components/Choice Tile/Examples/Choice Tile (stack) (zgkv8AoPt)",
+   "instance codeFile/jFibJmQ:default @ design:Design /Design/Components/Choice Tile/Examples/Choice Tile (selected) (pz00hA6Nf)",
+   "instance codeFile/jFibJmQ:default @ design:Design /Design/Components/Choice Tile/Examples/Choice Tile (disabled) (aiqpNFrpw)",
+   "instance codeFile/jFibJmQ:default @ design:Design /Design/Components/Choice Tile/Examples/Choice Tile (row) (CYk1omFqY)",
+   "instance codeFile/SQeF2Co:default @ design:Design /Design/Components/Confirm Prompt/Examples/Confirm Prompt (neutral) (j14QLvEEB)",
+   "instance codeFile/SQeF2Co:default @ design:Design /Design/Components/Confirm Prompt/Examples/Confirm Prompt (danger) (p2x9gUxAH)",
+   "instance codeFile/KrxkK_d:default @ design:Design /Design/Components/Formulation Station/Examples/Formulation Station (has pigment) (rGi8K2hxH)",
+   "instance codeFile/KrxkK_d:default @ design:Design /Design/Components/Formulation Station/Examples/Formulation Station (no pigment) (iGgJQzX0E)",
+   "instance codeFile/KwgXCgM:default @ design:Design /Design/Components/Creation Collection/Examples/Creation Collection (garden) (ypHKnCf3s)",
+   "instance codeFile/KwgXCgM:default @ design:Design /Design/Components/Creation Collection/Examples/Creation Collection (ledger) (SkVIoNDry)",
+   "instance codeFile/KwgXCgM:default @ design:Design /Design/Components/Creation Collection/Examples/Creation Collection (empty) (KcLGZgcv2)",
+   "instance codeFile/sB4WCHO:default @ design:Design /Design/Components/Pixel Window/Examples/Pixel Window (Up6SBIaO8)",
+   "instance codeFile/Q8hQo0Y:default @ design:Design /Design/Components/Title Menu/Examples/Title Menu (new player) (w94Jk4IOS)",
+   "instance codeFile/Q8hQo0Y:default @ design:Design /Design/Components/Title Menu/Examples/Title Menu (returning) (FYcJ7Tn81)",
+   "instance codeFile/Q8hQo0Y:default @ design:Design /Design/Components/Title Menu/Examples/Title Menu (stacked, phone) (em4SY2NY9)"
+  ],
+  "removed": [
+   "override codeFile/wx0b7hK:withTitleLogoFloat @ / /Home/Desktop/Title Screen/Glossier Play Logo (buUyfMO5C)",
+   "instance codeFile/mY1biTA:default @ / /Home/Desktop/Title Screen/Title Menu (bVUdgCjYv)",
+   "override codeFile/wx0b7hK:withTitleLogoFloat @ / /Home/Tablet/Title Screen/Glossier Play Logo (a9JhXxru7buUyfMO5C)",
+   "instance codeFile/mY1biTA:default @ / /Home/Tablet/Title Screen/Title Menu (a9JhXxru7bVUdgCjYv)",
+   "override codeFile/wx0b7hK:withTitleLogoFloat @ / /Home/Phone/Title Screen/Glossier Play Logo (Pv8XXI7BJbuUyfMO5C)",
+   "instance codeFile/mY1biTA:default @ / /Home/Phone/Title Screen/Title Menu (Pv8XXI7BJbVUdgCjYv)",
+   "instance codeFile/qh4kmJc:default @ /avatar-customization /Page/Desktop/Avatar Creator (Stage 1)/Avatar Creator (RiA_ePxtC)",
+   "instance codeFile/Ffyktdo:default @ design:Design /Design/Components/Pixel Window/Examples/Pixel Window (f5VvG2lCT)",
+   "instance codeFile/mY1biTA:default @ design:Design /Design/Components/Title Menu/Examples/Title Menu (wide) (C6aPxaDba)",
+   "instance codeFile/mY1biTA:default @ design:Design /Design/Components/Title Menu/Examples/Title Menu (stacked, phone) (GM5HysP8t)"
+  ],
+  "changed": []
+ }
+}
