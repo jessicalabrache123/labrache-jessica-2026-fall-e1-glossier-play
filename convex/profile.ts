@@ -13,13 +13,16 @@ import { avatarForPlayer, ensureMine, findMine, isSlug } from "./model/players";
  */
 
 const DISPLAY_NAME_MAX = 24;
-const AVATAR_FIELDS = ["skinTone", "hairstyle", "hairColor", "outfit"] as const;
+const AVATAR_FIELDS = ["skinTone", "hairstyle", "hairColor", "outfit", "headwear", "headwearColor"] as const;
+const HEADWEAR_IDS = ["none", "headscarf"];
 
 const avatarValidator = v.object({
   skinTone: v.union(v.null(), v.string()),
   hairstyle: v.union(v.null(), v.string()),
   hairColor: v.union(v.null(), v.string()),
   outfit: v.union(v.null(), v.string()),
+  headwear: v.union(v.null(), v.string()),
+  headwearColor: v.union(v.null(), v.string()),
   updatedAt: v.number(),
 });
 
@@ -60,6 +63,8 @@ export const getMyProfile = query({
               hairstyle: avatar.hairstyle ?? null,
               hairColor: avatar.hairColor ?? null,
               outfit: avatar.outfit ?? null,
+              headwear: avatar.headwear ?? null,
+              headwearColor: avatar.headwearColor ?? null,
               updatedAt: avatar.updatedAt,
             },
     };
@@ -94,6 +99,8 @@ export const saveMyAvatar = mutation({
     hairstyle: v.optional(v.union(v.null(), v.string())),
     hairColor: v.optional(v.union(v.null(), v.string())),
     outfit: v.optional(v.union(v.null(), v.string())),
+    headwear: v.optional(v.union(v.null(), v.string())),
+    headwearColor: v.optional(v.union(v.null(), v.string())),
   },
   returns: v.null(),
   handler: async (ctx, args) => {
@@ -104,6 +111,7 @@ export const saveMyAvatar = mutation({
       if (value === undefined) continue;
       touched++;
       if (value === null) patch[field] = undefined;
+      else if (field === "headwear" && !HEADWEAR_IDS.includes(value)) throw new Error("Invalid headwear: use none or headscarf");
       else if (isSlug(value)) patch[field] = value;
       else throw new Error(`Invalid ${field}: use an option identifier`);
     }

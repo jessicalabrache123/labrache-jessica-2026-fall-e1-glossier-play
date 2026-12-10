@@ -38,6 +38,36 @@ describe("profile", () => {
     expect(await t.run(async (ctx) => (await ctx.db.query("players").take(5)).length)).toBe(1);
   });
 
+  test("avatar keeps headwear apart from the hairstyle", async () => {
+    const t = convexTest(schema, modules);
+    const { as } = await signedInAs(t);
+    await as.mutation(api.profile.saveMyAvatar, {
+      skinTone: "tone-4",
+      hairstyle: "curls",
+      hairColor: "auburn",
+      outfit: "studio-apron",
+      headwear: "headscarf",
+      headwearColor: "sage",
+    });
+    expect((await as.query(api.profile.getMyProfile, {}))?.avatar).toMatchObject({
+      hairstyle: "curls",
+      hairColor: "auburn",
+      headwear: "headscarf",
+      headwearColor: "sage",
+    });
+    await as.mutation(api.profile.saveMyAvatar, { headwear: "none" });
+    expect((await as.query(api.profile.getMyProfile, {}))?.avatar).toMatchObject({ hairstyle: "curls", headwear: "none", headwearColor: "sage" });
+    await expect(as.mutation(api.profile.saveMyAvatar, { headwear: "crown" })).rejects.toThrow("Invalid headwear");
+    expect(await t.run(async (ctx) => (await ctx.db.query("avatars").take(5)).length)).toBe(1);
+  });
+
+  test("older avatars without headwear still load", async () => {
+    const t = convexTest(schema, modules);
+    const { as } = await signedInAs(t);
+    await as.mutation(api.profile.saveMyAvatar, { skinTone: "tone-3", hairstyle: "bob" });
+    expect((await as.query(api.profile.getMyProfile, {}))?.avatar).toMatchObject({ headwear: null, headwearColor: null });
+  });
+
   test("avatar values must be option identifiers", async () => {
     const t = convexTest(schema, modules);
     const { as } = await signedInAs(t);

@@ -26,6 +26,9 @@ export default defineSchema({
     hairstyle: v.optional(v.string()),
     hairColor: v.optional(v.string()),
     outfit: v.optional(v.string()),
+    // "none" | "headscarf"; the hairstyle is kept separately while it's worn.
+    headwear: v.optional(v.string()),
+    headwearColor: v.optional(v.string()),
     updatedAt: v.number(),
   }).index("by_playerId", ["playerId"]),
 
