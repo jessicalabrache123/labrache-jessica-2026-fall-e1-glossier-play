@@ -1,0 +1,56 @@
+
+// ---------- read-only peek (Home / title screen) ----------
+
+export interface PeekResult<T> {
+    ok: boolean
+    value?: T
+    /** This browser has no usable identity (never played, or its session ended). Nothing was created. */
+    noIdentity?: boolean
+    network?: boolean
+    message?: string
+}
+
+/**
+ * An access token WITHOUT ever creating an identity: uses the stored one, or
+ * swaps the refresh token for a new pair (that only renews the login session,
+ * not the save). Never signs in anonymously. An ended session is left as it is
+ * for the game pages to handle, and reported as "no identity".
+ */
+async function peekToken(forceRefresh: boolean): Promise<PeekResult<string>> {
+    const before = readTokens()
+    if (!before) return { ok: true, noIdentity: true }
+    if (!forceRefresh && stillFresh(before.token)) return { ok: true, value: before.token }
+    return await withRefreshLock(async (): Promise<PeekResult<string>> => {
+        const current = readTokens()
+        if (!current) return { ok: true, noIdentity: true }
+        if (current.refreshToken !== before.refreshToken && stillFresh(current.token)) return { ok: true, value: current.token }
+        const r = await call<SignInResult>("action", "auth:signIn", { refreshToken: current.refreshToken })
+        if (r.ok && r.value?.tokens) {
+            writeTokens(r.value.tokens)
+            return { ok: true, value: r.value.tokens.token }
+        }
+        if (!r.ok && r.network) return { ok: false, network: true, message: r.message }
+        return { ok: true, noIdentity: true }
+    })
+}
+
+/**
+ * Runs one of the caller's own read-only queries without signing anyone in.
+ * For pages that only look (the Home / title screen): with no stored identity
+ * it returns { noIdentity: true } and sends nothing. It never calls a
+ * mutation and never creates a user, player or save.
+ */
+export async function peekQuery<T>(path: string, args: Record<string, unknown> = {}): Promise<PeekResult<T>> {
+    init()
+    if (typeof window === "undefined") return { ok: true, noIdentity: true }
+    let auth = await peekToken(false)
+    if (!auth.ok || auth.noIdentity) return { ok: auth.ok, noIdentity: auth.noIdentity, network: auth.network, message: auth.message }
+    let r = await call<T>("query", path, args, auth.value)
+    if (!r.ok && r.unauthenticated) {
+        auth = await peekToken(true)
+        if (!auth.ok || auth.noIdentity) return { ok: auth.ok, noIdentity: auth.noIdentity, network: auth.network, message: auth.message }
+        r = await call<T>("query", path, args, auth.value)
+    }
+    if (!r.ok) return { ok: false, network: r.network, message: r.message }
+    return { ok: true, value: r.value }
+}

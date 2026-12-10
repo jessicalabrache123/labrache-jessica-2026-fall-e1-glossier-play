@@ -1,0 +1,188 @@
+GIMP Palette
+Name: Glossier Play Avatar
+Columns: 8
+#
+255 241 234	skin tone-1 1
+253 216 203	skin tone-1 2
+253 196 180	skin tone-1 3
+252 163 145	skin tone-1 4
+242 122 104	skin tone-1 5
+184  80  74	skin tone-1 6
+247 145 127	skin tone-1 7
+226 101  94	skin tone-1 8
+255 231 210	skin tone-2 1
+248 211 183	skin tone-2 2
+238 195 161	skin tone-2 3
+223 161 128	skin tone-2 4
+196 120  98	skin tone-2 5
+142  70  57	skin tone-2 6
+238 156 130	skin tone-2 7
+214 112  95	skin tone-2 8
+247 208 168	skin tone-3 1
+233 185 141	skin tone-3 2
+217 161 119	skin tone-3 3
+190 128  89	skin tone-3 4
+157  95  65	skin tone-3 5
+111  59  41	skin tone-3 6
+218 133 105	skin tone-3 7
+192 101  81	skin tone-3 8
+227 175 129	skin tone-4 1
+205 149 103	skin tone-4 2
+185 125  82	skin tone-4 3
+155  96  61	skin tone-4 4
+123  70  45	skin tone-4 5
+ 83  42  29	skin tone-4 6
+192 107  81	skin tone-4 7
+159  79  61	skin tone-4 8
+194 134  89	skin tone-5 1
+167 107  69	skin tone-5 2
+138  84  52	skin tone-5 3
+111  64  39	skin tone-5 4
+ 86  46  29	skin tone-5 5
+ 57  27  19	skin tone-5 6
+155  79  57	skin tone-5 7
+123  59  45	skin tone-5 8
+163 106  69	skin tone-6 1
+124  77  50	skin tone-6 2
+ 90  50  32	skin tone-6 3
+ 72  39  25	skin tone-6 4
+ 55  28  19	skin tone-6 5
+ 35  17  11	skin tone-6 6
+113  54  37	skin tone-6 7
+ 91  43  31	skin tone-6 8
+110  92 122	hair black 1
+ 70  55  76	hair black 2
+ 43  32  45	hair black 3
+ 31  22  34	hair black 4
+ 22  15  24	hair black 5
+ 14   8  16	hair black 6
+163 102  75	hair dark-brown 1
+124  72  51	hair dark-brown 2
+ 91  52  37	hair dark-brown 3
+ 69  38  27	hair dark-brown 4
+ 51  27  21	hair dark-brown 5
+ 37  18  15	hair dark-brown 6
+246 120  78	hair auburn 1
+226  79  46	hair auburn 2
+193  58  42	hair auburn 3
+155  38  34	hair auburn 4
+120  27  31	hair auburn 5
+ 87  18  27	hair auburn 6
+255 228 169	hair golden-blonde 1
+246 201 121	hair golden-blonde 2
+225 168  91	hair golden-blonde 3
+193 128  63	hair golden-blonde 4
+149  89  45	hair golden-blonde 5
+ 95  49  33	hair golden-blonde 6
+255 197 213	hair bubblegum-pink 1
+248 155 181	hair bubblegum-pink 2
+233 121 155	hair bubblegum-pink 3
+202  85 123	hair bubblegum-pink 4
+157  57  97	hair bubblegum-pink 5
+ 95  27  57	hair bubblegum-pink 6
+255 247 241	headscarf cream 1
+255 234 224	headscarf cream 2
+251 218 204	headscarf cream 3
+236 183 167	headscarf cream 4
+205 143 129	headscarf cream 5
+143  86  81	headscarf cream 6
+255 225 231	headscarf rose 1
+255 197 208	headscarf rose 2
+248 164 183	headscarf rose 3
+225 126 151	headscarf rose 4
+185  87 117	headscarf rose 5
+123  47  73	headscarf rose 6
+249 225 239	headscarf lavender 1
+239 193 219	headscarf lavender 2
+227 163 199	headscarf lavender 3
+197 125 169	headscarf lavender 4
+155  89 137	headscarf lavender 5
+ 99  52  91	headscarf lavender 6
+197 205 243	headscarf periwinkle 1
+158 169 223	headscarf periwinkle 2
+120 132 195	headscarf periwinkle 3
+ 91  99 167	headscarf periwinkle 4
+ 67  72 139	headscarf periwinkle 5
+ 43  45  95	headscarf periwinkle 6
+195 123 165	headscarf plum 1
+169  86 139	headscarf plum 2
+140  57 109	headscarf plum 3
+111  41  87	headscarf plum 4
+ 83  29  67	headscarf plum 5
+ 53  17  43	headscarf plum 6
+255 209 221	outfit everyday-pink jacket 1
+249 169 189	outfit everyday-pink jacket 2
+238 139 165	outfit everyday-pink jacket 3
+212 103 128	outfit everyday-pink jacket 4
+169  73  97	outfit everyday-pink jacket 5
+255 255 254	outfit everyday-pink shirt 1
+246 237 235	outfit everyday-pink shirt 2
+227 211 209	outfit everyday-pink shirt 3
+255 243 235	outfit everyday-pink trousers 1
+253 228 213	outfit everyday-pink trousers 2
+248 211 192	outfit everyday-pink trousers 3
+230 179 157	outfit everyday-pink trousers 4
+196 141 121	outfit everyday-pink trousers 5
+248 181 193	outfit everyday-pink sneakers 1
+231 136 152	outfit everyday-pink sneakers 2
+255 247 246	outfit everyday-pink sneakers 3
+227 207 206	outfit everyday-pink sneakers 4
+255 200 211	outfit store-uniform pinafore 1
+252 155 175	outfit store-uniform pinafore 2
+229 110 133	outfit store-uniform pinafore 3
+186  67 100	outfit store-uniform pinafore 4
+127  30  59	outfit store-uniform pinafore 5
+255 246 244	outfit store-uniform emblem 1
+255 255 253	outfit store-uniform turtleneck 1
+243 231 229	outfit store-uniform turtleneck 2
+221 202 201	outfit store-uniform turtleneck 3
+249 225 211	outfit store-uniform tights 1
+233 197 179	outfit store-uniform tights 2
+208 166 147	outfit store-uniform tights 3
+239 140 166	outfit store-uniform flats 1
+201  95 121	outfit store-uniform flats 2
+255 244 233	outfit cozy-knit sweater 1
+253 224 209	outfit cozy-knit sweater 2
+242 202 182	outfit cozy-knit sweater 3
+222 169 147	outfit cozy-knit sweater 4
+185 131 111	outfit cozy-knit sweater 5
+246 195 198	outfit cozy-knit skirt 1
+233 163 169	outfit cozy-knit skirt 2
+202 121 128	outfit cozy-knit skirt 3
+161  87  96	outfit cozy-knit skirt 4
+185 123  89	outfit cozy-knit boots 1
+155  95  65	outfit cozy-knit boots 2
+123  69  49	outfit cozy-knit boots 3
+ 91  47  33	outfit cozy-knit boots 4
+170 189 233	outfit classic-layer denim-jacket 1
+128 151 213	outfit classic-layer denim-jacket 2
+ 91 115 189	outfit classic-layer denim-jacket 3
+ 64  83 155	outfit classic-layer denim-jacket 4
+ 45  59 121	outfit classic-layer denim-jacket 5
+255 255 252	outfit classic-layer shirt 1
+245 236 234	outfit classic-layer shirt 2
+226 210 208	outfit classic-layer shirt 3
+181 196 231	outfit classic-layer jeans 1
+143 163 215	outfit classic-layer jeans 2
+112 135 199	outfit classic-layer jeans 3
+ 83 104 160	outfit classic-layer jeans 4
+ 60  77 129	outfit classic-layer jeans 5
+255 255 251	outfit classic-layer sneakers 1
+238 229 231	outfit classic-layer sneakers 2
+206 192 197	outfit classic-layer sneakers 3
+ 74  20  32	shared outline 1
+232 180 191	shared shadow 1
+255 248 245	shared eyes 1
+132 151 226	shared eyes 2
+ 82  99 180	shared eyes 3
+ 46  56 127	shared eyes 4
+ 28   6  15	shared eyes 5
+255 255 255	shared eyes 6
+255 228 143	shared gold 1
+242 184  75	shared gold 2
+201 138  46	shared gold 3
+138  90  30	shared gold 4
+246 238 234	shared base garment 1
+234 220 214	shared base garment 2
+217 198 192	shared base garment 3
+191 167 162	shared base garment 4

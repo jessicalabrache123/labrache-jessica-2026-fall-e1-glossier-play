@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "notes": [
+    "Every ramp runs light to dark: [highlight, light, base, shade, deep, line].",
+    "Masters are drawn ONLY with the master ramp of their family (skin: tone-1, hair: auburn, headscarf: rose).",
+    "The generator swaps each master colour for the same position in the target ramp, so position matters, not the hex.",
+    "auburn and tone-1 were measured from avatar art.png; the other ramps follow the same light/hue steps.",
+    "Canvas is 96 x 144 (approved 2026-11-22; was 64 x 96).",
+    "Every hex in this file must be unique (the validator checks this) so a swap can never hit the wrong colour."
+  ],
+  "canvas": { "width": 96, "height": 144 },
+  "shared": {
+    "outline": "#4A1420",
+    "shadow": "#E8B4BF",
+    "eye-white": "#FFF8F5",
+    "iris-light": "#8497E2",
+    "iris": "#5263B4",
+    "iris-dark": "#2E387F",
+    "lash": "#1C060F",
+    "catchlight": "#FFFFFF",
+    "gold": ["#FFE48F", "#F2B84B", "#C98A2E", "#8A5A1E"]
+  },
+  "baseGarment": {
+    "notes": "Neutral tank top and shorts drawn in the body layer so a missing outfit never shows an undressed figure.",
+    "ramp": ["#F6EEEA", "#EADCD6", "#D9C6C0", "#BFA7A2"]
+  },
+  "skin": {
+    "master": "tone-1",
+    "slots": ["highlight", "light", "base", "shade", "deep", "line", "blush", "lip"],
+    "ramps": {
+      "tone-1": ["#FFF1EA", "#FDD8CB", "#FDC4B4", "#FCA391", "#F27A68", "#B8504A", "#F7917F", "#E2655E"],
+      "tone-2": ["#FFE7D2", "#F8D3B7", "#EEC3A1", "#DFA180", "#C47862", "#8E4639", "#EE9C82", "#D6705F"],
+      "tone-3": ["#F7D0A8", "#E9B98D", "#D9A177", "#BE8059", "#9D5F41", "#6F3B29", "#DA8569", "#C06551"],
+      "tone-4": ["#E3AF81", "#CD9567", "#B97D52", "#9B603D", "#7B462D", "#532A1D", "#C06B51", "#9F4F3D"],
+      "tone-5": ["#C28659", "#A76B45", "#8A5434", "#6F4027", "#562E1D", "#391B13", "#9B4F39", "#7B3B2D"],
+      "tone-6": ["#A36A45", "#7C4D32", "#5A3220", "#482719", "#371C13", "#23110B", "#713625", "#5B2B1F"]
+    }
+  },
+  "hair": {
+    "master": "auburn",
+    "slots": ["highlight", "light", "base", "shade", "deep", "line"],
+    "ramps": {
+      "black": ["#6E5C7A", "#46374C", "#2B202D", "#1F1622", "#160F18", "#0E0810"],
+      "dark-brown": ["#A3664B", "#7C4833", "#5B3425", "#45261B", "#331B15", "#25120F"],
+      "auburn": ["#F6784E", "#E24F2E", "#C13A2A", "#9B2622", "#781B1F", "#57121B"],
+      "golden-blonde": ["#FFE4A9", "#F6C979", "#E1A85B", "#C1803F", "#95592D", "#5F3121"],
+      "bubblegum-pink": ["#FFC5D5", "#F89BB5", "#E9799B", "#CA557B", "#9D3961", "#5F1B39"]
+    }
+  },
+  "headscarf": {
+    "master": "rose",
+    "slots": ["highlight", "light", "base", "shade", "deep", "line"],
+    "ramps": {
+      "cream": ["#FFF7F1", "#FFEAE0", "#FBDACC", "#ECB7A7", "#CD8F81", "#8F5651"],
+      "rose": ["#FFE1E7", "#FFC5D0", "#F8A4B7", "#E17E97", "#B95775", "#7B2F49"],
+      "lavender": ["#F9E1EF", "#EFC1DB", "#E3A3C7", "#C57DA9", "#9B5989", "#63345B"],
+      "periwinkle": ["#C5CDF3", "#9EA9DF", "#7884C3", "#5B63A7", "#43488B", "#2B2D5F"],
+      "plum": ["#C37BA5", "#A9568B", "#8C396D", "#6F2957", "#531D43", "#35112B"]
+    }
+  },
+  "outfits": {
+    "everyday-pink": {
+      "jacket": ["#FFD1DD", "#F9A9BD", "#EE8BA5", "#D46780", "#A94961"],
+      "shirt": ["#FFFFFE", "#F6EDEB", "#E3D3D1"],
+      "trousers": ["#FFF3EB", "#FDE4D5", "#F8D3C0", "#E6B39D", "#C48D79"],
+      "sneakers": ["#F8B5C1", "#E78898", "#FFF7F6", "#E3CFCE"]
+    },
+    "store-uniform": {
+      "pinafore": ["#FFC8D3", "#FC9BAF", "#E56E85", "#BA4364", "#7F1E3B"],
+      "emblem": ["#FFF6F4"],
+      "turtleneck": ["#FFFFFD", "#F3E7E5", "#DDCAC9"],
+      "tights": ["#F9E1D3", "#E9C5B3", "#D0A693"],
+      "flats": ["#EF8CA6", "#C95F79"]
+    },
+    "cozy-knit": {
+      "sweater": ["#FFF4E9", "#FDE0D1", "#F2CAB6", "#DEA993", "#B9836F"],
+      "skirt": ["#F6C3C6", "#E9A3A9", "#CA7980", "#A15760"],
+      "boots": ["#B97B59", "#9B5F41", "#7B4531", "#5B2F21"]
+    },
+    "classic-layer": {
+      "denim-jacket": ["#AABDE9", "#8097D5", "#5B73BD", "#40539B", "#2D3B79"],
+      "shirt": ["#FFFFFC", "#F5ECEA", "#E2D2D0"],
+      "jeans": ["#B5C4E7", "#8FA3D7", "#7087C7", "#5368A0", "#3C4D81"],
+      "sneakers": ["#FFFFFB", "#EEE5E7", "#CEC0C5"]
+    }
+  }
+}

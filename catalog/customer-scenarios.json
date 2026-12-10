@@ -1,0 +1,29 @@
+{
+  "source": "Framer CMS · Customer Scenarios (aoDJhDXeB) · branch convex-phase-1",
+  "scenarios": [
+    {
+      "slug": "everyday-essentials",
+      "name": "Everyday Essentials",
+      "customer": "sophie-chen",
+      "reward": 25,
+      "maxIntensity": 66,
+      "matchProducts": ["cloud-paint", "cloud-paint-plush-blush", "ultralip", "balm-dotcom"]
+    },
+    {
+      "slug": "colorful-confidence",
+      "name": "Colorful Confidence",
+      "customer": "avery-brooks",
+      "reward": 35,
+      "maxIntensity": 100,
+      "matchProducts": ["cloud-paint-plush-blush", "lip-line-duo", "cloud-paint", "ultralip"]
+    },
+    {
+      "slug": "effortless-elegance",
+      "name": "Effortless Elegance",
+      "customer": "camille-laurent",
+      "reward": 40,
+      "maxIntensity": 75,
+      "matchProducts": ["futuredew", "lip-line", "boy-brow", "ultralip"]
+    }
+  ]
+}

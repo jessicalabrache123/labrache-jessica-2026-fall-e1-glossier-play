@@ -1,0 +1,36 @@
+@@
+-import type { CSSProperties, ReactNode } from "react"
++import { useEffect, type CSSProperties, type ReactNode } from "react"
+ import { addPropertyControls, ControlType } from "framer"
+@@
+ const FONT = '"Pixelify Sans", sans-serif'
++
++/** Keyboard focus ring for every pixel control (inline styles can't express :focus-visible). */
++const FOCUS_CSS = ".gp-pixel-button:focus{outline:none}.gp-pixel-button:focus-visible{outline:3px solid #B32436;outline-offset:3px}"
++
++/** Adds the shared focus-ring rule to the page once. Elements opt in with className "gp-pixel-button". */
++export function ensurePixelFocusStyle() {
++    if (typeof document === "undefined" || document.getElementById("gp-pixel-focus")) return
++    const el = document.createElement("style")
++    el.id = "gp-pixel-focus"
++    el.textContent = FOCUS_CSS
++    document.head.appendChild(el)
++}
+@@
+     const { label, children, variant, disabled, pressed, href, onClick, ariaLabel, describedBy, fullWidth, style } = props
+     const css = { ...pixelButtonStyle(variant, disabled, fullWidth), ...style }
++    useEffect(() => ensurePixelFocusStyle(), [])
+     if (href && !disabled) {
+         return (
+-            <a href={href} style={css} aria-label={ariaLabel}>
++            <a href={href} className="gp-pixel-button" style={css} aria-label={ariaLabel}>
+                 {children ?? label}
+             </a>
+         )
+     }
+     return (
+-        <button type="button" style={css} disabled={disabled} aria-pressed={pressed} aria-label={ariaLabel} aria-describedby={describedBy} onClick={onClick}>
++        <button type="button" className="gp-pixel-button" style={css} disabled={disabled} aria-pressed={pressed} aria-label={ariaLabel} aria-describedby={describedBy} onClick={onClick}>
+             {children ?? label}
+         </button>
+     )

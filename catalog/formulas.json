@@ -1,0 +1,13 @@
+{
+  "source": "Framer CMS Formulas (DhPlkRRiZ), branch convex-phase-1, exported 2026-11-22",
+  "formulas": [
+    { "slug": "petal-pink-cheek-tint", "name": "Petal Pink Cheek Tint", "productType": "cheek-tint", "baseProduct": "cloud-paint", "shadeName": "Petal Pink", "color": "#E8738A", "ingredient": "botanical-pigment", "ingredientQuantity": 1 },
+    { "slug": "rose-cheek-tint", "name": "Rose Cheek Tint", "productType": "cheek-tint", "baseProduct": "cloud-paint", "shadeName": "Rose", "color": "#C9566A", "ingredient": "botanical-pigment", "ingredientQuantity": 1 },
+    { "slug": "peach-cheek-tint", "name": "Peach Cheek Tint", "productType": "cheek-tint", "baseProduct": "cloud-paint", "shadeName": "Peach", "color": "#F08A6C", "ingredient": "botanical-pigment", "ingredientQuantity": 1 },
+    { "slug": "berry-cheek-tint", "name": "Berry Cheek Tint", "productType": "cheek-tint", "baseProduct": "cloud-paint", "shadeName": "Berry", "color": "#7A1F3D", "ingredient": "botanical-pigment", "ingredientQuantity": 1 },
+    { "slug": "petal-pink-lip-tint", "name": "Petal Pink Lip Tint", "productType": "lip-tint", "baseProduct": "ultralip", "shadeName": "Petal Pink", "color": "#E8738A", "ingredient": "botanical-pigment", "ingredientQuantity": 1 },
+    { "slug": "rose-lip-tint", "name": "Rose Lip Tint", "productType": "lip-tint", "baseProduct": "ultralip", "shadeName": "Rose", "color": "#C9566A", "ingredient": "botanical-pigment", "ingredientQuantity": 1 },
+    { "slug": "peach-lip-tint", "name": "Peach Lip Tint", "productType": "lip-tint", "baseProduct": "ultralip", "shadeName": "Peach", "color": "#F08A6C", "ingredient": "botanical-pigment", "ingredientQuantity": 1 },
+    { "slug": "berry-lip-tint", "name": "Berry Lip Tint", "productType": "lip-tint", "baseProduct": "ultralip", "shadeName": "Berry", "color": "#7A1F3D", "ingredient": "botanical-pigment", "ingredientQuantity": 1 }
+  ]
+}

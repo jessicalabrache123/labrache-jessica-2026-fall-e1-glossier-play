@@ -1,0 +1,131 @@
+{
+  "source": "Framer CMS · Supplies (o5VOFTTJI) + Rooms (vb3YdJccI) · branch convex-phase-1",
+  "rooms": [
+    {
+      "slug": "flagship-store",
+      "name": "Flagship Store",
+      "pagePath": "/flagship-store",
+      "unlockRequirement": "Available by default after avatar creation. No additional unlock requirement.",
+      "requiredScenarios": []
+    },
+    {
+      "slug": "garden-studio",
+      "name": "Garden Studio",
+      "pagePath": "/garden-studio",
+      "unlockRequirement": "Complete the introductory Everyday Essentials customer request successfully. The Garden Studio unlocks alongside the Supplies Shop after the player receives their first customer reward.",
+      "requiredScenarios": [
+        "everyday-essentials"
+      ]
+    },
+    {
+      "slug": "supplies-shop",
+      "name": "Supplies Shop",
+      "pagePath": "/supplies-shop",
+      "unlockRequirement": "Complete the introductory Everyday Essentials customer request successfully. The Supplies Shop unlocks alongside the Garden Studio after the player earns their first customer reward of 25 coins.",
+      "requiredScenarios": [
+        "everyday-essentials"
+      ]
+    }
+  ],
+  "supplies": [
+    {
+      "slug": "starter-seed-packet",
+      "name": "Starter Seed Packet",
+      "category": "Gardening",
+      "price": 10,
+      "availability": "available",
+      "unlockRequirement": "Complete the Everyday Essentials introductory customer request and unlock the Supplies Shop.",
+      "requiredScenarios": [
+        "everyday-essentials"
+      ],
+      "relatedRoom": "garden-studio",
+      "gardenRole": "seed"
+    },
+    {
+      "slug": "ceramic-planting-pot",
+      "name": "Ceramic Planting Pot",
+      "category": "Gardening",
+      "price": 8,
+      "availability": "available",
+      "unlockRequirement": "Complete the introductory customer request and unlock the Garden Studio.",
+      "requiredScenarios": [
+        "everyday-essentials"
+      ],
+      "relatedRoom": "garden-studio",
+      "gardenRole": "pot"
+    },
+    {
+      "slug": "watering-can",
+      "name": "Watering Can",
+      "category": "Gardening",
+      "price": 12,
+      "availability": "available",
+      "unlockRequirement": "Complete the introductory customer request and unlock the Garden Studio.",
+      "requiredScenarios": [
+        "everyday-essentials"
+      ],
+      "relatedRoom": "garden-studio",
+      "gardenRole": "watering-can"
+    },
+    {
+      "slug": "botanical-extract",
+      "name": "Botanical Extract",
+      "category": "Formulation Recipes",
+      "price": 15,
+      "availability": "coming-soon",
+      "unlockRequirement": "Future feature: unlock the makeup formulation activity in the Garden Studio.",
+      "requiredScenarios": [],
+      "relatedRoom": "garden-studio"
+    },
+    {
+      "slug": "color-pigment-kit",
+      "name": "Color Pigment Kit",
+      "category": "Formulation Recipes",
+      "price": 20,
+      "availability": "coming-soon",
+      "unlockRequirement": "Future feature: unlock the makeup formulation activity in the Garden Studio.",
+      "requiredScenarios": [],
+      "relatedRoom": "garden-studio"
+    },
+    {
+      "slug": "mixing-bowl",
+      "name": "Mixing Bowl",
+      "category": "Formulation Recipes",
+      "price": 10,
+      "availability": "coming-soon",
+      "unlockRequirement": "Future feature: unlock the makeup formulation activity in the Garden Studio.",
+      "requiredScenarios": [],
+      "relatedRoom": "garden-studio"
+    },
+    {
+      "slug": "blank-tote-bag",
+      "name": "Blank Tote Bag",
+      "category": "Merchandise Design",
+      "price": 15,
+      "availability": "coming-soon",
+      "unlockRequirement": "Future feature: unlock the merchandise design activity.",
+      "requiredScenarios": [],
+      "relatedRoom": "supplies-shop"
+    },
+    {
+      "slug": "decorative-sticker-set",
+      "name": "Decorative Sticker Set",
+      "category": "Merchandise Design",
+      "price": 8,
+      "availability": "coming-soon",
+      "unlockRequirement": "Future feature: unlock the merchandise design activity.",
+      "requiredScenarios": [],
+      "relatedRoom": "supplies-shop"
+    },
+    {
+      "slug": "packaging-ribbon-set",
+      "name": "Packaging Ribbon Set",
+      "category": "Merchandise Design",
+      "price": 6,
+      "availability": "coming-soon",
+      "unlockRequirement": "Future feature: unlock the merchandise design activity.",
+      "requiredScenarios": [],
+      "relatedRoom": "supplies-shop"
+    }
+  ]
+}

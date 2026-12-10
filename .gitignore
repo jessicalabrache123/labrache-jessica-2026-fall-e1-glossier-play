@@ -1,0 +1,12 @@
+node_modules/
+.env.local
+tests/framer-sim/conn.ts
+tests/framer-sim-phase2/*.tsx.ts
+tests/framer-sim-phase2/loads/
+tests/framer-sim-phase3/*.tsx.ts
+tests/framer-sim-phase3/*.excerpt.ts
+tests/framer-sim-phase3/loads/
+tests/framer-sim-phase4/*.tsx.ts
+tests/framer-sim-phase4/loads/
+tests/framer-sim-phase7/loads/
+backups/

@@ -1,0 +1,733 @@
+{
+  "version": 1,
+  "canvas": {
+    "width": 96,
+    "height": 144,
+    "format": "PNG, 8-bit RGBA, alpha 0 or 255 only"
+  },
+  "layerOrder": [
+    "shadow",
+    "hair-back",
+    "headscarf-back",
+    "body",
+    "face",
+    "outfit",
+    "hair-front",
+    "headscarf-front"
+  ],
+  "headscarfRule": "When headwear = headscarf: draw headscarf-back and headscarf-front; skip hair-back and hair-front.",
+  "proofOfConcept": {
+    "skin": [
+      "tone-1",
+      "tone-6"
+    ],
+    "hairstyles": [
+      "long-waves"
+    ],
+    "hair": [
+      "auburn",
+      "black"
+    ],
+    "scarf": [
+      "rose",
+      "plum"
+    ],
+    "outfits": [
+      "everyday-pink",
+      "store-uniform"
+    ]
+  },
+  "masters": [
+    {
+      "file": "shadow.png",
+      "poc": true
+    },
+    {
+      "file": "body.png",
+      "poc": true
+    },
+    {
+      "file": "face.png",
+      "poc": true
+    },
+    {
+      "file": "outfit__everyday-pink.png",
+      "poc": true
+    },
+    {
+      "file": "outfit__store-uniform.png",
+      "poc": true
+    },
+    {
+      "file": "outfit__cozy-knit.png",
+      "poc": false
+    },
+    {
+      "file": "outfit__classic-layer.png",
+      "poc": false
+    },
+    {
+      "file": "hair-back__bob.png",
+      "poc": false
+    },
+    {
+      "file": "hair-front__bob.png",
+      "poc": false
+    },
+    {
+      "file": "hair-back__long-waves.png",
+      "poc": true
+    },
+    {
+      "file": "hair-front__long-waves.png",
+      "poc": true
+    },
+    {
+      "file": "hair-back__curls.png",
+      "poc": false
+    },
+    {
+      "file": "hair-front__curls.png",
+      "poc": false
+    },
+    {
+      "file": "hair-back__bun.png",
+      "poc": false
+    },
+    {
+      "file": "hair-front__bun.png",
+      "poc": false
+    },
+    {
+      "file": "hair-back__braids.png",
+      "poc": false
+    },
+    {
+      "file": "hair-front__braids.png",
+      "poc": false
+    },
+    {
+      "file": "headscarf-back.png",
+      "poc": true
+    },
+    {
+      "file": "headscarf-front.png",
+      "poc": true
+    }
+  ],
+  "files": [
+    {
+      "file": "shadow.png",
+      "layer": "shadow",
+      "master": "shadow.png",
+      "family": null,
+      "poc": true
+    },
+    {
+      "file": "body__tone-1.png",
+      "layer": "body",
+      "master": "body.png",
+      "family": "skin",
+      "variant": "tone-1",
+      "poc": true
+    },
+    {
+      "file": "body__tone-2.png",
+      "layer": "body",
+      "master": "body.png",
+      "family": "skin",
+      "variant": "tone-2",
+      "poc": false
+    },
+    {
+      "file": "body__tone-3.png",
+      "layer": "body",
+      "master": "body.png",
+      "family": "skin",
+      "variant": "tone-3",
+      "poc": false
+    },
+    {
+      "file": "body__tone-4.png",
+      "layer": "body",
+      "master": "body.png",
+      "family": "skin",
+      "variant": "tone-4",
+      "poc": false
+    },
+    {
+      "file": "body__tone-5.png",
+      "layer": "body",
+      "master": "body.png",
+      "family": "skin",
+      "variant": "tone-5",
+      "poc": false
+    },
+    {
+      "file": "body__tone-6.png",
+      "layer": "body",
+      "master": "body.png",
+      "family": "skin",
+      "variant": "tone-6",
+      "poc": true
+    },
+    {
+      "file": "face__black.png",
+      "layer": "face",
+      "master": "face.png",
+      "family": "hair",
+      "variant": "black",
+      "poc": true
+    },
+    {
+      "file": "face__dark-brown.png",
+      "layer": "face",
+      "master": "face.png",
+      "family": "hair",
+      "variant": "dark-brown",
+      "poc": false
+    },
+    {
+      "file": "face__auburn.png",
+      "layer": "face",
+      "master": "face.png",
+      "family": "hair",
+      "variant": "auburn",
+      "poc": true
+    },
+    {
+      "file": "face__golden-blonde.png",
+      "layer": "face",
+      "master": "face.png",
+      "family": "hair",
+      "variant": "golden-blonde",
+      "poc": false
+    },
+    {
+      "file": "face__bubblegum-pink.png",
+      "layer": "face",
+      "master": "face.png",
+      "family": "hair",
+      "variant": "bubblegum-pink",
+      "poc": false
+    },
+    {
+      "file": "outfit__everyday-pink.png",
+      "layer": "outfit",
+      "master": "outfit__everyday-pink.png",
+      "family": null,
+      "variant": "everyday-pink",
+      "poc": true
+    },
+    {
+      "file": "outfit__store-uniform.png",
+      "layer": "outfit",
+      "master": "outfit__store-uniform.png",
+      "family": null,
+      "variant": "store-uniform",
+      "poc": true
+    },
+    {
+      "file": "outfit__cozy-knit.png",
+      "layer": "outfit",
+      "master": "outfit__cozy-knit.png",
+      "family": null,
+      "variant": "cozy-knit",
+      "poc": false
+    },
+    {
+      "file": "outfit__classic-layer.png",
+      "layer": "outfit",
+      "master": "outfit__classic-layer.png",
+      "family": null,
+      "variant": "classic-layer",
+      "poc": false
+    },
+    {
+      "file": "hair-back__bob__black.png",
+      "layer": "hair-back",
+      "master": "hair-back__bob.png",
+      "family": "hair",
+      "variant": "black",
+      "poc": false
+    },
+    {
+      "file": "hair-back__bob__dark-brown.png",
+      "layer": "hair-back",
+      "master": "hair-back__bob.png",
+      "family": "hair",
+      "variant": "dark-brown",
+      "poc": false
+    },
+    {
+      "file": "hair-back__bob__auburn.png",
+      "layer": "hair-back",
+      "master": "hair-back__bob.png",
+      "family": "hair",
+      "variant": "auburn",
+      "poc": false
+    },
+    {
+      "file": "hair-back__bob__golden-blonde.png",
+      "layer": "hair-back",
+      "master": "hair-back__bob.png",
+      "family": "hair",
+      "variant": "golden-blonde",
+      "poc": false
+    },
+    {
+      "file": "hair-back__bob__bubblegum-pink.png",
+      "layer": "hair-back",
+      "master": "hair-back__bob.png",
+      "family": "hair",
+      "variant": "bubblegum-pink",
+      "poc": false
+    },
+    {
+      "file": "hair-front__bob__black.png",
+      "layer": "hair-front",
+      "master": "hair-front__bob.png",
+      "family": "hair",
+      "variant": "black",
+      "poc": false
+    },
+    {
+      "file": "hair-front__bob__dark-brown.png",
+      "layer": "hair-front",
+      "master": "hair-front__bob.png",
+      "family": "hair",
+      "variant": "dark-brown",
+      "poc": false
+    },
+    {
+      "file": "hair-front__bob__auburn.png",
+      "layer": "hair-front",
+      "master": "hair-front__bob.png",
+      "family": "hair",
+      "variant": "auburn",
+      "poc": false
+    },
+    {
+      "file": "hair-front__bob__golden-blonde.png",
+      "layer": "hair-front",
+      "master": "hair-front__bob.png",
+      "family": "hair",
+      "variant": "golden-blonde",
+      "poc": false
+    },
+    {
+      "file": "hair-front__bob__bubblegum-pink.png",
+      "layer": "hair-front",
+      "master": "hair-front__bob.png",
+      "family": "hair",
+      "variant": "bubblegum-pink",
+      "poc": false
+    },
+    {
+      "file": "hair-back__long-waves__black.png",
+      "layer": "hair-back",
+      "master": "hair-back__long-waves.png",
+      "family": "hair",
+      "variant": "black",
+      "poc": true
+    },
+    {
+      "file": "hair-back__long-waves__dark-brown.png",
+      "layer": "hair-back",
+      "master": "hair-back__long-waves.png",
+      "family": "hair",
+      "variant": "dark-brown",
+      "poc": false
+    },
+    {
+      "file": "hair-back__long-waves__auburn.png",
+      "layer": "hair-back",
+      "master": "hair-back__long-waves.png",
+      "family": "hair",
+      "variant": "auburn",
+      "poc": true
+    },
+    {
+      "file": "hair-back__long-waves__golden-blonde.png",
+      "layer": "hair-back",
+      "master": "hair-back__long-waves.png",
+      "family": "hair",
+      "variant": "golden-blonde",
+      "poc": false
+    },
+    {
+      "file": "hair-back__long-waves__bubblegum-pink.png",
+      "layer": "hair-back",
+      "master": "hair-back__long-waves.png",
+      "family": "hair",
+      "variant": "bubblegum-pink",
+      "poc": false
+    },
+    {
+      "file": "hair-front__long-waves__black.png",
+      "layer": "hair-front",
+      "master": "hair-front__long-waves.png",
+      "family": "hair",
+      "variant": "black",
+      "poc": true
+    },
+    {
+      "file": "hair-front__long-waves__dark-brown.png",
+      "layer": "hair-front",
+      "master": "hair-front__long-waves.png",
+      "family": "hair",
+      "variant": "dark-brown",
+      "poc": false
+    },
+    {
+      "file": "hair-front__long-waves__auburn.png",
+      "layer": "hair-front",
+      "master": "hair-front__long-waves.png",
+      "family": "hair",
+      "variant": "auburn",
+      "poc": true
+    },
+    {
+      "file": "hair-front__long-waves__golden-blonde.png",
+      "layer": "hair-front",
+      "master": "hair-front__long-waves.png",
+      "family": "hair",
+      "variant": "golden-blonde",
+      "poc": false
+    },
+    {
+      "file": "hair-front__long-waves__bubblegum-pink.png",
+      "layer": "hair-front",
+      "master": "hair-front__long-waves.png",
+      "family": "hair",
+      "variant": "bubblegum-pink",
+      "poc": false
+    },
+    {
+      "file": "hair-back__curls__black.png",
+      "layer": "hair-back",
+      "master": "hair-back__curls.png",
+      "family": "hair",
+      "variant": "black",
+      "poc": false
+    },
+    {
+      "file": "hair-back__curls__dark-brown.png",
+      "layer": "hair-back",
+      "master": "hair-back__curls.png",
+      "family": "hair",
+      "variant": "dark-brown",
+      "poc": false
+    },
+    {
+      "file": "hair-back__curls__auburn.png",
+      "layer": "hair-back",
+      "master": "hair-back__curls.png",
+      "family": "hair",
+      "variant": "auburn",
+      "poc": false
+    },
+    {
+      "file": "hair-back__curls__golden-blonde.png",
+      "layer": "hair-back",
+      "master": "hair-back__curls.png",
+      "family": "hair",
+      "variant": "golden-blonde",
+      "poc": false
+    },
+    {
+      "file": "hair-back__curls__bubblegum-pink.png",
+      "layer": "hair-back",
+      "master": "hair-back__curls.png",
+      "family": "hair",
+      "variant": "bubblegum-pink",
+      "poc": false
+    },
+    {
+      "file": "hair-front__curls__black.png",
+      "layer": "hair-front",
+      "master": "hair-front__curls.png",
+      "family": "hair",
+      "variant": "black",
+      "poc": false
+    },
+    {
+      "file": "hair-front__curls__dark-brown.png",
+      "layer": "hair-front",
+      "master": "hair-front__curls.png",
+      "family": "hair",
+      "variant": "dark-brown",
+      "poc": false
+    },
+    {
+      "file": "hair-front__curls__auburn.png",
+      "layer": "hair-front",
+      "master": "hair-front__curls.png",
+      "family": "hair",
+      "variant": "auburn",
+      "poc": false
+    },
+    {
+      "file": "hair-front__curls__golden-blonde.png",
+      "layer": "hair-front",
+      "master": "hair-front__curls.png",
+      "family": "hair",
+      "variant": "golden-blonde",
+      "poc": false
+    },
+    {
+      "file": "hair-front__curls__bubblegum-pink.png",
+      "layer": "hair-front",
+      "master": "hair-front__curls.png",
+      "family": "hair",
+      "variant": "bubblegum-pink",
+      "poc": false
+    },
+    {
+      "file": "hair-back__bun__black.png",
+      "layer": "hair-back",
+      "master": "hair-back__bun.png",
+      "family": "hair",
+      "variant": "black",
+      "poc": false
+    },
+    {
+      "file": "hair-back__bun__dark-brown.png",
+      "layer": "hair-back",
+      "master": "hair-back__bun.png",
+      "family": "hair",
+      "variant": "dark-brown",
+      "poc": false
+    },
+    {
+      "file": "hair-back__bun__auburn.png",
+      "layer": "hair-back",
+      "master": "hair-back__bun.png",
+      "family": "hair",
+      "variant": "auburn",
+      "poc": false
+    },
+    {
+      "file": "hair-back__bun__golden-blonde.png",
+      "layer": "hair-back",
+      "master": "hair-back__bun.png",
+      "family": "hair",
+      "variant": "golden-blonde",
+      "poc": false
+    },
+    {
+      "file": "hair-back__bun__bubblegum-pink.png",
+      "layer": "hair-back",
+      "master": "hair-back__bun.png",
+      "family": "hair",
+      "variant": "bubblegum-pink",
+      "poc": false
+    },
+    {
+      "file": "hair-front__bun__black.png",
+      "layer": "hair-front",
+      "master": "hair-front__bun.png",
+      "family": "hair",
+      "variant": "black",
+      "poc": false
+    },
+    {
+      "file": "hair-front__bun__dark-brown.png",
+      "layer": "hair-front",
+      "master": "hair-front__bun.png",
+      "family": "hair",
+      "variant": "dark-brown",
+      "poc": false
+    },
+    {
+      "file": "hair-front__bun__auburn.png",
+      "layer": "hair-front",
+      "master": "hair-front__bun.png",
+      "family": "hair",
+      "variant": "auburn",
+      "poc": false
+    },
+    {
+      "file": "hair-front__bun__golden-blonde.png",
+      "layer": "hair-front",
+      "master": "hair-front__bun.png",
+      "family": "hair",
+      "variant": "golden-blonde",
+      "poc": false
+    },
+    {
+      "file": "hair-front__bun__bubblegum-pink.png",
+      "layer": "hair-front",
+      "master": "hair-front__bun.png",
+      "family": "hair",
+      "variant": "bubblegum-pink",
+      "poc": false
+    },
+    {
+      "file": "hair-back__braids__black.png",
+      "layer": "hair-back",
+      "master": "hair-back__braids.png",
+      "family": "hair",
+      "variant": "black",
+      "poc": false
+    },
+    {
+      "file": "hair-back__braids__dark-brown.png",
+      "layer": "hair-back",
+      "master": "hair-back__braids.png",
+      "family": "hair",
+      "variant": "dark-brown",
+      "poc": false
+    },
+    {
+      "file": "hair-back__braids__auburn.png",
+      "layer": "hair-back",
+      "master": "hair-back__braids.png",
+      "family": "hair",
+      "variant": "auburn",
+      "poc": false
+    },
+    {
+      "file": "hair-back__braids__golden-blonde.png",
+      "layer": "hair-back",
+      "master": "hair-back__braids.png",
+      "family": "hair",
+      "variant": "golden-blonde",
+      "poc": false
+    },
+    {
+      "file": "hair-back__braids__bubblegum-pink.png",
+      "layer": "hair-back",
+      "master": "hair-back__braids.png",
+      "family": "hair",
+      "variant": "bubblegum-pink",
+      "poc": false
+    },
+    {
+      "file": "hair-front__braids__black.png",
+      "layer": "hair-front",
+      "master": "hair-front__braids.png",
+      "family": "hair",
+      "variant": "black",
+      "poc": false
+    },
+    {
+      "file": "hair-front__braids__dark-brown.png",
+      "layer": "hair-front",
+      "master": "hair-front__braids.png",
+      "family": "hair",
+      "variant": "dark-brown",
+      "poc": false
+    },
+    {
+      "file": "hair-front__braids__auburn.png",
+      "layer": "hair-front",
+      "master": "hair-front__braids.png",
+      "family": "hair",
+      "variant": "auburn",
+      "poc": false
+    },
+    {
+      "file": "hair-front__braids__golden-blonde.png",
+      "layer": "hair-front",
+      "master": "hair-front__braids.png",
+      "family": "hair",
+      "variant": "golden-blonde",
+      "poc": false
+    },
+    {
+      "file": "hair-front__braids__bubblegum-pink.png",
+      "layer": "hair-front",
+      "master": "hair-front__braids.png",
+      "family": "hair",
+      "variant": "bubblegum-pink",
+      "poc": false
+    },
+    {
+      "file": "headscarf-back__cream.png",
+      "layer": "headscarf-back",
+      "master": "headscarf-back.png",
+      "family": "headscarf",
+      "variant": "cream",
+      "poc": false
+    },
+    {
+      "file": "headscarf-back__rose.png",
+      "layer": "headscarf-back",
+      "master": "headscarf-back.png",
+      "family": "headscarf",
+      "variant": "rose",
+      "poc": true
+    },
+    {
+      "file": "headscarf-back__lavender.png",
+      "layer": "headscarf-back",
+      "master": "headscarf-back.png",
+      "family": "headscarf",
+      "variant": "lavender",
+      "poc": false
+    },
+    {
+      "file": "headscarf-back__periwinkle.png",
+      "layer": "headscarf-back",
+      "master": "headscarf-back.png",
+      "family": "headscarf",
+      "variant": "periwinkle",
+      "poc": false
+    },
+    {
+      "file": "headscarf-back__plum.png",
+      "layer": "headscarf-back",
+      "master": "headscarf-back.png",
+      "family": "headscarf",
+      "variant": "plum",
+      "poc": true
+    },
+    {
+      "file": "headscarf-front__cream.png",
+      "layer": "headscarf-front",
+      "master": "headscarf-front.png",
+      "family": "headscarf",
+      "variant": "cream",
+      "poc": false
+    },
+    {
+      "file": "headscarf-front__rose.png",
+      "layer": "headscarf-front",
+      "master": "headscarf-front.png",
+      "family": "headscarf",
+      "variant": "rose",
+      "poc": true
+    },
+    {
+      "file": "headscarf-front__lavender.png",
+      "layer": "headscarf-front",
+      "master": "headscarf-front.png",
+      "family": "headscarf",
+      "variant": "lavender",
+      "poc": false
+    },
+    {
+      "file": "headscarf-front__periwinkle.png",
+      "layer": "headscarf-front",
+      "master": "headscarf-front.png",
+      "family": "headscarf",
+      "variant": "periwinkle",
+      "poc": false
+    },
+    {
+      "file": "headscarf-front__plum.png",
+      "layer": "headscarf-front",
+      "master": "headscarf-front.png",
+      "family": "headscarf",
+      "variant": "plum",
+      "poc": true
+    }
+  ],
+  "counts": {
+    "masters": 19,
+    "files": 76,
+    "pocMasters": 9,
+    "pocFiles": 15
+  }
+}
