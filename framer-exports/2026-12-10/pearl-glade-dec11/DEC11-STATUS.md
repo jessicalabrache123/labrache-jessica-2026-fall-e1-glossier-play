@@ -217,3 +217,104 @@ After approval: publish once, then record the preview URL, the Component Library
 - Design-page node links to Pixel Window / Title Menu (new ids K7m0axDR_ and wpRnad_38 since 2026-12-09).
 
 **Component Library anchors (verified present, unchanged):** `#outcome-card` (fky8y0Z7r), `#supply-card` (n0uBRdlcR), `#button` (uUyJO7aX9), `#hotspot` (X7_s10hzw), `#pill` (r_Xs03p9A). After publishing, each link is `<preview URL>/component-library#<anchor>`.
+
+## 2026-12-10 usability fix: Products navigation
+
+- **Products (/products):** added a "← Back to Flagship Store" Button instance `Mh_LNOTbJ` (Button `pKhCMcq6y`, Small variant, link /flagship-store) at the top of Header `VIkSmB9IP`. It matches the Store Ledger back button `kstKb_w26`. Canvas-only change, with no code and no Convex change.
+- **Preview check:** Products → Back to Flagship Store opens the Flagship Store, with saved room unlocks still shown. Navigation does not touch saved state: the only resets are the Try-On Reset button and the Progress Preview panel's "Reset local progress".
+- **Navigation audit:** no other dead ends. Product Details → Back to Products. Try-On → Back to Products, Choose another product, Meet the customer. Customer Outcome card: Accepted → Ledger/Flagship, Rejected → Try Again/Choose Another Product, Failed → Try Saving Again/Choose Another Product. Request, Ledger, Supplies Shop and Garden Studio all link to the Flagship Store.
+
+## 2026-12-10 evening: December 11 classmate-review preparation
+
+### New Game with an existing save (documented, not changed)
+
+- **Behaviour:** `Components/TitleMenu.tsx` + `Game/TitleStatus.tsx` (`titleMenuState`).
+  - No save in this browser → New Game goes straight to /avatar-customization.
+  - A save exists → "Saved Game Found" offers only Continue Game or Cancel.
+  - This is intentional: New Game never overwrites a save.
+- **Why:** the player is an anonymous Convex sign-in. Its token lives in the browser's localStorage (`glossier-play:convex-auth:v1`), so there is one save per browser.
+- **To start a separate game:** use a new browser profile or a private (Incognito) window. Nothing is deleted.
+- **Not added:** a multi-save system, or "start over" in the menu. Option A (back up the token, start a new anonymous player, keep the old save) is designed but not built. It waits for a decision after December 11.
+
+### Offline failure / retry test: OUTSTANDING (moved to the December 19 list)
+
+- Paused by the user on 2026-12-10.
+- Players created for it on dev: `offlinetestdec11` (`k5729623…`) and `offlinetest2dec11` (`k57ecm78…`).
+- `offlinetest2dec11` submitted Cloud Paint at 40, and the server **saved it immediately**: attempt `1796947661608:everyday-essentials:cloud-paint`, success, 25 coins, one reward row. Its `submittedAt` equals the server time, so the request was **not** blocked. DevTools "Offline" most likely did not apply to the Preview frame.
+- **Next time:** turn Wi-Fi off instead (the fallback in MANUAL-OFFLINE-TEST.md, Step 2). Use a brand-new Incognito player, because `offlinetest2dec11` has now been paid for Sophie.
+- The Failed / Saving variants are verified only on the Component Library canvas and by the local variant-picker tests (19/19). They have **not** been verified with a real network failure.
+
+### Core walkthrough check (2026-12-10)
+
+| Step | Evidence | Where verified |
+|---|---|---|
+| New Game → Avatar Customization → save avatar | Fresh players `offlinetestdec11` and `offlinetest2dec11` created with avatars | User, Incognito, editor Preview; server rows |
+| Flagship Store → Customer Request → accept | Request accepted; tutorial step stored | User, editor Preview |
+| Products → Cloud Paint → Try-On → Submit | Server attempt: success, peak 40, `rewarded`, +25, exactly one reward row | Server rows |
+| Products → Back to Flagship Store (new) | Returns to the hub; saved unlocks still shown | Claude, editor Preview |
+| Customer Outcome card / Store Ledger | Full pass earlier on 2026-12-10 (§3) | Editor Preview |
+
+- The only change since the §3 pass is the Products back button. It is canvas-only.
+- Local tests on 2026-12-10 evening: `npx vitest run`: **110/110**.
+
+### Publishing check (read-only, 2026-12-10 evening): NOT published, awaiting approval
+
+`api.publishing.status()` on pearl-glade:
+- status **ready**, target **branch**;
+- 0 errors, 0 warnings;
+- 38 changes since the last comparable publish.
+
+The expected preview URL is https://forgiving-humor-022450--pearl-glade-d6143lp1n.framer.app. Publishing to target "branch" updates only this preview. Production (forgiving-humor-022450.framer.app) and other branches are not touched.
+
+### Limitations to disclose on the course project page
+
+1. **Work in progress.** The core loop works:
+   - New Game, avatar, store, one customer request, products, try-on, outcome, ledger.
+   - Garden Studio, Supplies Shop and Pigment Bench are early and outside the reviewed path.
+2. **One save per browser.** New Game does not start over while a save exists. Use a private window to start fresh.
+3. **The avatar art is a temporary placeholder.** The "Temporary Preview" stays until the pixel sprites are drawn.
+4. **Live data runs on a development backend** (Convex dev). Saves may be reset before the final version.
+5. **No AI feature yet.** It is planned for December 19.
+6. **Developer panels are visible:**
+   - the Progress Preview panel (Restart tutorial / Reset local progress) on the Flagship Store;
+   - the /convex-check testing page.
+   They affect only the visitor's own save.
+7. **Not yet tested: what happens when the connection drops during a submission.** The designed Failed state exists but has not been verified with a real network failure.
+8. **Desktop first.** Pages are designed at 1200px. Tablet and phone layouts exist only for Home.
+
+## 2026-12-10: classmate-review version PUBLISHED (branch preview only)
+
+**Player-facing corrections on pearl-glade before publishing.** Nothing was deleted, and the developer tools still work in the editor.
+- **Progress Preview panel** (`u1lHRfmU7`, Flagship Store): set to hidden. To restore it, turn its eye icon back on.
+- **/convex-check** (`DQcCM95gn`): marked **Draft**, so it is left out of the published site (verified: it returns 404). It still opens in the editor Preview. No page linked to it.
+  - Note: dev test tools are also guarded on the server (dev URL + `DEV_TEST_TOOLS`). Because the published preview uses the dev backend, a technical visitor could still call them through the HTTP API, but only on their own anonymous save.
+- **Garden Studio:**
+  - an "Early preview" Pill (`UxlEYSW13`, Muted) and a sentence added to the subtitle;
+  - the Pigment Bench window title now reads "PIGMENT BENCH · EARLY PREVIEW".
+
+**Publish:**
+- `api.publishing.publish()` with target **branch**. Version `bf09e2ed8`, status ready.
+- URL: https://forgiving-humor-022450--pearl-glade-d6143lp1n.framer.app
+- Production (forgiving-humor-022450.framer.app) was not deployed.
+- Main, experiments, convex-phase-1 and do-not-merge were not edited. No merges, no deletions.
+- An earlier branch publish (`9f09ba9c3`) appears in the version list, published about 35 minutes before this one.
+
+**Verification on the published URL** (Chrome with no data for that site; no Framer sign-in needed; every page returns 200 to a plain request without cookies):
+
+| Check | Result |
+|---|---|
+| Home: "No saved game yet", New Game → Avatar Customization | Pass |
+| Anonymous sign-in + Save Avatar ("Published Check") | Pass: "Your look is saved"; server player `k571e7h2…` |
+| Flagship Store: tutorial, locked rooms, **no developer panel** | Pass |
+| Bell → Customer Request → Continue → Accept | Pass |
+| Products → **Back to Flagship Store** → Bell: request still accepted | Pass |
+| Cloud Paint → Select for Try-On → intensity 50 → Apply → Finish → Submit | Pass |
+| Customer Outcome: Accepted, "Sophie loves it!", reward 25 confirmed by the server | Pass: one `recommendationReward` row of 25 |
+| Store Ledger: balance 25, Everyday Essentials +25, rooms unlocked, saved history | Pass |
+| Component Library: all **31** anchors present, `#outcome-card` scrolls to the four states | Pass |
+| Garden Studio shows Early preview | Pass |
+| Developer text in published HTML (Reset local progress, Testing Tools, Start Fresh, test coins, convex-check) | None found |
+
+- Screenshot of the published Accepted card (shows test player "Published Check" only): `%TEMP%\claude-chrome-screenshots-8PyytQ\screenshot-1796948284952-0.jpg`.
+- Links and limitations for the course page and Notion: `../SUBMISSION-REFERENCES.md`.
+- Still outstanding: offline failure/retry test (December 19).
