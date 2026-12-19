@@ -4,8 +4,11 @@
  * The "Select for Try-On" button uses a native Framer link, so Framer resolves
  * and routes it correctly in Preview and on the published site. Just before
  * that navigation, the product identifier is stashed here; the Try-On page then
- * writes it into the URL as ?product=<identifier>. An explicit ?product= in the
- * URL always wins, so shared links and invalid identifiers behave as before.
+ * writes it into the URL as ?product=<identifier>. A fresh hand-off (the player
+ * just clicked Select for Try-On) wins over a ?product= already in the address:
+ * the editor Preview keeps one frame URL across pages, so an older ?product= can
+ * still be there. Without a hand-off, ?product= is used as before (shared links,
+ * invalid identifiers).
  */
 
 export const PRODUCT_PARAM = "product"
@@ -54,20 +57,16 @@ function takeStash(): string | null {
 
 /**
  * The product requested on /makeup-try-on.
- * 1. ?product= in the URL (explicit; may be invalid -> null -> empty state)
- * 2. otherwise a fresh hand-off from Select for Try-On, which is also written
- *    into the URL so the address shows /makeup-try-on?product=<identifier>
+ * 1. a fresh hand-off from Select for Try-On, which is also written into the URL
+ *    so the address shows /makeup-try-on?product=<identifier>
+ * 2. otherwise ?product= in the URL (explicit; may be invalid -> null -> empty state)
  */
 export function readRequestedSlug(): string | null {
     if (typeof window === "undefined") return null
     try {
         const params = new URLSearchParams(window.location.search)
-        if (params.has(PRODUCT_PARAM)) {
-            takeStash() // an explicit link wins; drop any pending hand-off so it can't leak into a later visit
-            return normalizeSlug(params.get(PRODUCT_PARAM))
-        }
         const handed = takeStash()
-        if (!handed) return null
+        if (!handed) return params.has(PRODUCT_PARAM) ? normalizeSlug(params.get(PRODUCT_PARAM)) : null
         params.set(PRODUCT_PARAM, handed)
         try {
             window.history.replaceState(window.history.state, "", `${window.location.pathname}?${params.toString()}${window.location.hash}`)

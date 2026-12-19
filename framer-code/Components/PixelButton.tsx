@@ -1,5 +1,9 @@
 import { useEffect, type CSSProperties, type ReactNode } from "react"
+import * as Framer from "framer"
 import { addPropertyControls, ControlType } from "framer"
+
+/** Framer's page router when the runtime provides it (not in its type definitions); otherwise links stay plain. */
+const useFramerRouter: () => any = (Framer as any).useRouter ?? (() => null)
 
 export type PixelButtonVariant = "primary" | "secondary" | "small"
 
@@ -61,6 +65,13 @@ export function pixelButtonStyle(variant: PixelButtonVariant, disabled = false, 
     }
 }
 
+/** The Framer page whose path is exactly `href` (e.g. "/avatar-customization"), if any. */
+function routeIdFor(router: any, href: string): string | null {
+    if (!href.startsWith("/")) return null
+    const match = Object.entries(router?.routes ?? {}).find(([, route]: [string, any]) => route?.path === href)
+    return match ? match[0] : null
+}
+
 /**
  * Pixel button matching the Button component, for code components
  * (renders a native <button>, or <a> when given an href).
@@ -71,10 +82,25 @@ export function pixelButtonStyle(variant: PixelButtonVariant, disabled = false, 
 export default function PixelButton(props: PixelButtonProps) {
     const { label, children, variant, disabled, pressed, href, onClick, ariaLabel, describedBy, fullWidth, style } = props
     const css = { ...pixelButtonStyle(variant, disabled, fullWidth), ...style }
+    const router = useFramerRouter()
     useEffect(() => ensurePixelFocusStyle(), [])
     if (href && !disabled) {
         return (
-            <a href={href} className="gp-pixel-button" style={css} aria-label={ariaLabel}>
+            <a
+                href={href}
+                className="gp-pixel-button"
+                style={css}
+                aria-label={ariaLabel}
+                onClick={(event) => {
+                    // Internal pages go through Framer's router, so links also work in the editor
+                    // Preview (not served from the site root). Modified clicks keep the browser default.
+                    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                    const routeId = routeIdFor(router, href)
+                    if (!routeId || typeof router?.navigate !== "function") return
+                    event.preventDefault()
+                    router.navigate(routeId)
+                }}
+            >
                 {children ?? label}
             </a>
         )

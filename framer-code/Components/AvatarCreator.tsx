@@ -88,6 +88,8 @@ interface AvatarCreatorProps {
     initialTab?: Tab
     /** Replaceable save step (defaults to the experimental, non-saving one). */
     onSave?: AvatarSaveAdapter
+    /** Starting name and look, e.g. the player's saved avatar. Read once, when the creator mounts. */
+    initialDraft?: AvatarDraft
     homeHref?: string
     storeHref?: string
     style?: CSSProperties
@@ -103,7 +105,7 @@ export default function AvatarCreator(props: AvatarCreatorProps) {
     const rootRef = useRef<HTMLDivElement | null>(null)
     const nameRef = useRef<HTMLInputElement | null>(null)
     const [width, setWidth] = useState(1200)
-    const [draft, setDraft] = useState<AvatarDraft>(emptyDraft)
+    const [draft, setDraft] = useState<AvatarDraft>(() => props.initialDraft ?? emptyDraft())
     const [tab, setTab] = useState<Tab>(initialTab)
     const [announcement, setAnnouncement] = useState("")
     const [nameError, setNameError] = useState<string | null>(null)

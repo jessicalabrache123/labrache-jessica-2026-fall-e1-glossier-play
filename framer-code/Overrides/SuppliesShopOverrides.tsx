@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type KeyboardEvent, type MouseEvent, type Ref } from "react"
+import { forwardRef, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type KeyboardEvent, type MouseEvent, type Ref } from "react"
 import { useProgress } from "../Game/StoreProgress.tsx"
 import {
     ALL_CATEGORIES,
@@ -17,6 +17,8 @@ import {
     type ShopSupply,
     type SupplyStatus,
 } from "../Game/SuppliesShop.tsx"
+import { balanceView, savedMode, useRewardSync } from "../Game/RewardSync.tsx"
+import { SupplyShowcaseStatus } from "./LibraryShowcaseOverrides.tsx"
 
 /**
  * /supplies-shop wiring. Hidden layers bound to the Supplies and Rooms CMS
@@ -200,13 +202,36 @@ export function withMerchandiseSection(Component: ComponentType<any>): Component
 
 // ---------- Cards & details ----------
 
-/** Supply Card instance: finds its CMS item (registered by the details list) and selects it on click, Enter or Space. */
+type SupplyCardVariant = "Available" | "Locked" | "Not Enough Currency" | "Coming Soon"
+
+/**
+ * Which designed Supply Card variant to show. In Preview the status and price come from the
+ * server (saved catalog + this player's progress) and the balance from the saved ledger; the
+ * server re-checks all of it when buying. null = keep the card as designed (canvas, or not loaded yet).
+ */
+export function supplyCardView(status: SupplyStatus, price: number | null, balance: { saved: boolean; ready: boolean; balance: number }, requirement: string): { variant: SupplyCardVariant; statusNote: string } | null {
+    if (status === "unknown") return null
+    if (status === "future") return { variant: "Coming Soon", statusNote: "Coming in a future update" }
+    if (status === "locked") return { variant: "Locked", statusNote: requirement.trim() || "Locked for now" }
+    if (balance.saved && !balance.ready) return null
+    if (balance.saved && price !== null && price > balance.balance) {
+        const short = price - balance.balance
+        return { variant: "Not Enough Currency", statusNote: "Need " + short + " more coin" + (short === 1 ? "" : "s") }
+    }
+    return { variant: "Available", statusNote: "" }
+}
+
+/** Supply Card instance: finds its CMS item (registered by the details list), picks its variant, and selects it on click, Enter or Space. */
 export function withSupplyCard(Component: ComponentType<any>): ComponentType<any> {
     return forwardRef<any, any>(function SupplyCard(props, forwardedRef) {
         const [localRef, setRefs] = useLocalRef(forwardedRef)
         const slug = useSupplySlug(localRef, false)
         const shop = useShop()
+        const sync = useRewardSync()
+        const progress = useProgress()
         const supply = slug ? shop.supplies[slug] : undefined
+        const serverPrice = savedMode() ? sync.ledger?.supplies.find((s) => s.slug === slug)?.price ?? null : null
+        const view = supply ? supplyCardView(supplyAvailability(progress, shop, supply), serverPrice ?? supply.price, balanceView(sync), supply.requirement) : null
         const selected = Boolean(slug) && shop.selected === slug
         const { onClick, onKeyDown, style } = props
         const choose = () => {
@@ -215,6 +240,7 @@ export function withSupplyCard(Component: ComponentType<any>): ComponentType<any
         return (
             <Component
                 {...props}
+                {...(view ? { variant: view.variant, statusNote: view.statusNote } : {})}
                 ref={setRefs}
                 role="button"
                 tabIndex={0}
@@ -257,14 +283,20 @@ export function withNoSupplySelected(Component: ComponentType<any>): ComponentTy
     })
 }
 
-/** Status badge / note inside a Supply Card or Supply Detail. */
+/**
+ * Status badge / note inside a Supply Card or Supply Detail.
+ * A Component Library example provides its own state (SupplyShowcaseStatus); the shop doesn't,
+ * so there the state comes from the player's saved game as before.
+ */
 function supplyState(name: string, test: (status: SupplyStatus) => boolean) {
     return function (Component: ComponentType<any>): ComponentType<any> {
         const Wrapped = forwardRef<any, any>(function SupplyState(props, forwardedRef) {
             const [localRef, setRefs] = useLocalRef(forwardedRef)
+            const showcase = useContext(SupplyShowcaseStatus)
             const slug = useSupplySlug(localRef, false)
             const shop = useShop()
-            const status = supplyAvailability(useProgress(), shop, slug ? shop.supplies[slug] : null)
+            const progress = useProgress()
+            const status = showcase ?? supplyAvailability(progress, shop, slug ? shop.supplies[slug] : null)
             return <Component {...(test(status) ? props : hiddenProps(props))} ref={setRefs} />
         })
         Wrapped.displayName = name
@@ -272,8 +304,29 @@ function supplyState(name: string, test: (status: SupplyStatus) => boolean) {
     }
 }
 
+/**
+ * "Available" badge (Supply Card and Supply Details). For a supply that is open but costs more
+ * than the saved balance it reads "Not enough coins", matching the card's Not Enough Currency
+ * variant and the purchase button, so the panel never says Available when it can't be bought.
+ */
 export function withSupplyAvailable(Component: ComponentType<any>): ComponentType<any> {
-    return supplyState("SupplyAvailable", (s) => s === "available")(Component)
+    const Wrapped = forwardRef<any, any>(function SupplyAvailable(props, forwardedRef) {
+        const [localRef, setRefs] = useLocalRef(forwardedRef)
+        const showcase = useContext(SupplyShowcaseStatus)
+        const slug = useSupplySlug(localRef, false)
+        const shop = useShop()
+        const sync = useRewardSync()
+        const progress = useProgress()
+        const supply = slug ? shop.supplies[slug] : undefined
+        const status = showcase ?? supplyAvailability(progress, shop, supply)
+        if (status !== "available") return <Component {...hiddenProps(props)} ref={setRefs} />
+        const serverPrice = savedMode() ? sync.ledger?.supplies.find((s) => s.slug === slug)?.price ?? null : null
+        const view = showcase || !supply ? null : supplyCardView(status, serverPrice ?? supply.price, balanceView(sync), supply.requirement)
+        const label = view?.variant === "Not Enough Currency" ? "Not enough coins" : "Available"
+        return <Component {...props} label={label} ref={setRefs} />
+    })
+    Wrapped.displayName = "SupplyAvailable"
+    return Wrapped
 }
 export function withSupplyLocked(Component: ComponentType<any>): ComponentType<any> {
     return supplyState("SupplyLocked", (s) => s === "locked")(Component)

@@ -10,6 +10,8 @@ interface OutcomeReportProps {
     mutedColor: string
     borderColor: string
     reasonSurface: string
+    /** "Why it was declined" box. Off where the Outcome Card already gives the server's reason. */
+    showReasons: boolean
     style?: CSSProperties
 }
 
@@ -24,7 +26,7 @@ const LABEL: Record<CheckStatus, string> = { pass: "Met", fail: "Not met", "not-
  * @framerSupportedLayoutHeight auto
  */
 export default function OutcomeReport(props: OutcomeReportProps) {
-    const { passColor, failColor, textColor, mutedColor, borderColor, reasonSurface, style } = props
+    const { passColor, failColor, textColor, mutedColor, borderColor, reasonSurface, showReasons = true, style } = props
     const outcome = useOutcome()
     const evaluation = currentEvaluation(outcome)
     const font = '"Pixelify Sans", sans-serif'
@@ -44,7 +46,7 @@ export default function OutcomeReport(props: OutcomeReportProps) {
 
     return (
         <div style={wrap}>
-            {evaluation.result === "failure" && evaluation.reasons.length > 0 && (
+            {showReasons && evaluation.result === "failure" && evaluation.reasons.length > 0 && (
                 <div role="note" style={{ display: "flex", flexDirection: "column", gap: 8, padding: "14px 16px", borderLeft: "3px solid " + failColor, background: reasonSurface }}>
                     <span style={{ ...eyebrow, color: failColor }}>Why it was declined</span>
                     <ul style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 4, color: textColor, fontSize: 14, lineHeight: 1.5 }}>
@@ -87,7 +89,7 @@ export default function OutcomeReport(props: OutcomeReportProps) {
     )
 }
 
-OutcomeReport.defaultProps = { passColor: "#B32436", failColor: "#E0283A", textColor: "#1B1718", mutedColor: "#6F5A57", borderColor: "#F2C9D0", reasonSurface: "#F8E0E3" }
+OutcomeReport.defaultProps = { passColor: "#B32436", failColor: "#E0283A", textColor: "#1B1718", mutedColor: "#6F5A57", borderColor: "#F2C9D0", reasonSurface: "#F8E0E3", showReasons: true }
 
 addPropertyControls(OutcomeReport, {
     passColor: { type: ControlType.Color, title: "Met", defaultValue: "#B32436" },
@@ -96,4 +98,5 @@ addPropertyControls(OutcomeReport, {
     mutedColor: { type: ControlType.Color, title: "Muted", defaultValue: "#6F5A57" },
     borderColor: { type: ControlType.Color, title: "Divider", defaultValue: "#F2C9D0" },
     reasonSurface: { type: ControlType.Color, title: "Reasons", defaultValue: "#F8E0E3" },
+    showReasons: { type: ControlType.Boolean, title: "Declined reasons", defaultValue: true },
 })

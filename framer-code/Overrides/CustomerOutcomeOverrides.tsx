@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, type ComponentType, type MouseEvent, type Ref } from "react"
+import { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type MouseEvent, type Ref } from "react"
 import {
     beginOutcomeVisit,
     clearSession,
@@ -6,6 +6,7 @@ import {
     getOutcomeState,
     outcomeStatus,
     parseMaxIntensity,
+    parseMinIntensity,
     registerProduct,
     registerScenario,
     resolveOutcomeVisit,
@@ -16,7 +17,17 @@ import {
 import { normalizeSlug, requestFreshAttempt, restoreLook } from "../Game/TryOnGameStore.tsx"
 import { stashTryOnProduct } from "./TryOnRoute.tsx"
 import { forgetTryOnProduct, recordRecommendation, recordScenarioSuccess } from "../Game/StoreProgress.tsx"
-import { attemptKeyOf, submitRecommendationToConvex, useRewardSync, type RewardSyncState } from "../Game/RewardSync.tsx"
+import {
+    attemptKeyOf,
+    retryRecommendation,
+    savedMode,
+    submitRecommendationToConvex,
+    useRewardSync,
+    type RecommendationSubmission,
+    type RejectionReason,
+    type RewardSyncState,
+    type SavedAttempt,
+} from "../Game/RewardSync.tsx"
 
 /**
  * /customer-outcome wiring. CMS data reaches the code through hidden text
@@ -120,12 +131,30 @@ export function withOutcomeEmptyState(Component: ComponentType<any>): ComponentT
     return showWhen("OutcomeEmptyState", (s) => outcomeStatus(s) !== "ready")(Component)
 }
 
+/**
+ * Success / failure sections. In Preview they follow the SERVER's saved result (hidden while it
+ * is saving or failed to save, when the Outcome Card explains why). On the canvas, and when Convex
+ * is off, they follow the page's own evaluation as before.
+ */
+function showForResult(name: string, result: "success" | "failure") {
+    return function (Component: ComponentType<any>): ComponentType<any> {
+        const Wrapped = forwardRef<any, any>(function ShowForResult(props, ref) {
+            const outcome = useOutcome()
+            const sync = useRewardSync()
+            const shown = savedMode() ? savedAttemptFor(outcome, sync)?.result === result : currentEvaluation(outcome)?.result === result
+            return <Component {...(shown ? props : hiddenProps(props))} ref={ref} />
+        })
+        Wrapped.displayName = name
+        return Wrapped
+    }
+}
+
 export function withShowOnSuccess(Component: ComponentType<any>): ComponentType<any> {
-    return showWhen("ShowOnSuccess", (s) => currentEvaluation(s)?.result === "success")(Component)
+    return showForResult("ShowOnSuccess", "success")(Component)
 }
 
 export function withShowOnFailure(Component: ComponentType<any>): ComponentType<any> {
-    return showWhen("ShowOnFailure", (s) => currentEvaluation(s)?.result === "failure")(Component)
+    return showForResult("ShowOnFailure", "failure")(Component)
 }
 
 /**
@@ -155,6 +184,7 @@ export function withOutcomeScenario(Component: ComponentType<any>): ComponentTyp
                 desiredFinish: splitList(readLayer(root, "Scenario Finish")),
                 maxIntensity: max.value,
                 maxIntensityIssue: max.issue,
+                minIntensity: parseMinIntensity(readLayer(root, "Scenario Min Intensity")),
             })
         }, [])
 
@@ -224,35 +254,41 @@ export function withBackToTryOn(Component: ComponentType<any>): ComponentType<an
 }
 
 /** Retry: same product, clean face, no penalty. */
+function prepareRetryLook() {
+    const slug = submittedProductSlug()
+    if (slug) stashTryOnProduct(slug)
+    requestFreshAttempt()
+    clearSession()
+}
+
 export function withRetryLook(Component: ComponentType<any>): ComponentType<any> {
-    return beforeNavigate("RetryLook", () => {
-        const slug = submittedProductSlug()
-        if (slug) stashTryOnProduct(slug)
-        requestFreshAttempt()
-        clearSession()
-    })(Component)
+    return beforeNavigate("RetryLook", prepareRetryLook)(Component)
 }
 
 /** Choose Another Product: back to /products, no penalty. */
+function prepareChooseAnotherProduct() {
+    requestFreshAttempt()
+    forgetTryOnProduct()
+    clearSession()
+}
+
 export function withChooseAnotherProduct(Component: ComponentType<any>): ComponentType<any> {
-    return beforeNavigate("ChooseAnotherProduct", () => {
-        requestFreshAttempt()
-        forgetTryOnProduct()
-        clearSession()
-    })(Component)
+    return beforeNavigate("ChooseAnotherProduct", prepareChooseAnotherProduct)(Component)
 }
 
 /** Continue to Flagship Store. Room unlocks stay a preview for this tab (the reward itself is saved by Convex). */
+function prepareLeaveOutcome() {
+    // Preview-only progress for the Flagship Store's locked rooms (this tab only, not saved to an account)
+    const outcome = getOutcomeState()
+    const scenario = outcome.session ? outcome.scenarios[outcome.session.scenarioSlug] : null
+    if (scenario && currentEvaluation(outcome)?.result === "success") recordScenarioSuccess(scenario.name)
+    requestFreshAttempt()
+    forgetTryOnProduct()
+    clearSession()
+}
+
 export function withContinueToFlagship(Component: ComponentType<any>): ComponentType<any> {
-    return beforeNavigate("ContinueToFlagship", () => {
-        // Preview-only progress for the Flagship Store's locked rooms (this tab only, not saved to an account)
-        const outcome = getOutcomeState()
-        const scenario = outcome.session ? outcome.scenarios[outcome.session.scenarioSlug] : null
-        if (scenario && currentEvaluation(outcome)?.result === "success") recordScenarioSuccess(scenario.name)
-        requestFreshAttempt()
-        forgetTryOnProduct()
-        clearSession()
-    })(Component)
+    return beforeNavigate("ContinueToFlagship", prepareLeaveOutcome)(Component)
 }
 
 // ---------- Saved reward (Convex) ----------
@@ -282,5 +318,226 @@ export function withSavedRewardStatus(Component: ComponentType<any>): ComponentT
         const key = s ? attemptKeyOf({ submittedAt: s.submittedAt, scenario: s.scenarioSlug, product: s.productSlug }) : null
         const text = savedRewardText(sync, key)
         return <Component {...props} ref={ref} {...(text === null ? {} : { text })} />
+    })
+}
+
+// ---------- Outcome Card (designed canvas component) ----------
+
+/** What was submitted for this visit, in the exact shape sent to Convex (same attempt key). */
+function submissionOf(outcome: OutcomeState): RecommendationSubmission | null {
+    const s = outcome.session
+    if (!s) return null
+    return { scenario: s.scenarioSlug, product: s.productSlug, intensities: s.layers.map((layer) => layer.intensity), submittedAt: s.submittedAt }
+}
+
+/** The server's saved result for this visit's look, or null while it hasn't arrived. */
+function savedAttemptFor(outcome: OutcomeState, sync: RewardSyncState): SavedAttempt | null {
+    const submission = submissionOf(outcome)
+    return submission ? sync.results[attemptKeyOf(submission)] ?? null : null
+}
+
+type CardVariant = "Accepted" | "Rejected" | "Saving" | "Failed"
+
+interface CardState {
+    variant: CardVariant
+    reason: RejectionReason | null
+    attempt: SavedAttempt | null
+    /** Technical problem shown on the Failed variant. */
+    problem: string | null
+    /** False when the page couldn't send anything to retry (e.g. unlinked tab). */
+    canRetry: boolean
+}
+
+/**
+ * Picks the designed variant. Order matters:
+ *  1. A saved server result always wins: Accepted, or Rejected with the server's reason.
+ *  2. A technical problem (offline, refused, unlinked tab) is Failed, never Rejected.
+ *  3. Anything else is still Saving.
+ */
+export function outcomeCardState(outcome: OutcomeState, sync: RewardSyncState): CardState {
+    const attempt = savedAttemptFor(outcome, sync)
+    if (attempt) return { variant: attempt.result === "success" ? "Accepted" : "Rejected", reason: attempt.reason, attempt, problem: null, canRetry: false }
+    const submission = submissionOf(outcome)
+    const key = submission ? attemptKeyOf(submission) : null
+    const waiting = key !== null && sync.pendingKeys.includes(key)
+    if (sync.phase === "local-only") return { variant: "Failed", reason: null, attempt: null, problem: sync.message ?? "This tab isn't linked to your saved game.", canRetry: false }
+    if (waiting && sync.phase === "offline") return { variant: "Failed", reason: null, attempt: null, problem: sync.message ?? "You're offline.", canRetry: true }
+    if (!waiting && sync.phase === "error") return { variant: "Failed", reason: null, attempt: null, problem: sync.message ?? "The recommendation couldn't be saved.", canRetry: true }
+    return { variant: "Saving", reason: null, attempt: null, problem: null, canRetry: false }
+}
+
+/** Internal pages as Framer link targets (page ids on this project). */
+const PAGE = {
+    storeLedger: { webPageId: "ut87GCnFD" },
+    flagshipStore: { webPageId: "OMDsXDAuC" },
+    makeupTryOn: { webPageId: "fnN5sr5I5" },
+    products: { webPageId: "xdFsVSNcy" },
+}
+
+interface CardProps {
+    heading?: string
+    customerDialogue?: string
+    reasonLabel?: string
+    rewardAmount?: number
+    rewardStatus?: string
+    statusMessage?: string
+    primaryLabel?: string
+    primaryLink?: { webPageId: string }
+    onPrimary?: () => void
+    secondaryLabel?: string
+    secondaryLink?: { webPageId: string }
+    onSecondary?: () => void
+}
+
+const REASON_LABEL: Record<RejectionReason, string> = { wrong_product: "Wrong product", too_intense: "Too intense", too_subtle: "Too subtle" }
+/** Hidden layers (Scenario Data) bound to the Customer Scenarios message fields. */
+const REASON_LAYER: Record<RejectionReason, string> = {
+    wrong_product: "Scenario Wrong Product Message",
+    too_intense: "Scenario Too Intense Message",
+    too_subtle: "Scenario Too Subtle Message",
+}
+
+/** Client-side verdict, used only when Convex is off (e.g. a local test without the server). */
+function localReason(outcome: OutcomeState): RejectionReason | null {
+    const kind = currentEvaluation(outcome)?.reasons[0]?.kind
+    if (kind === "product-mismatch" || kind === "missing-product-match") return "wrong_product"
+    if (kind === "excessive-intensity") return "too_intense"
+    if (kind === "too-subtle") return "too_subtle"
+    return null
+}
+
+/**
+ * Outcome Card instance (inside the Customer Scenarios item, so it can read that scenario's
+ * dialogue). It only chooses the designed variant and fills in the card's properties and
+ * click events; all layout and styling stay on the canvas component.
+ */
+export function withOutcomeCard(Component: ComponentType<any>): ComponentType<any> {
+    return forwardRef<any, any>(function OutcomeCard(props, forwardedRef) {
+        const [localRef, setRefs] = useLocalRef(forwardedRef)
+        const outcome = useOutcome()
+        const sync = useRewardSync()
+        const [dialogue, setDialogue] = useState<Record<string, string>>({})
+        const lastAction = useRef(0)
+
+        // Read this scenario's CMS text once, from the hidden layers of the enclosing item.
+        useIsomorphicLayoutEffect(() => {
+            const card = localRef.current
+            const item = card?.closest('[data-framer-name="Outcome"]') ?? null
+            // The page's own Customer Name (not the card's sample text inside it).
+            const pageName = Array.from(item?.querySelectorAll('[data-framer-name="Customer Name"]') ?? []).find((node) => !card?.contains(node))
+            setDialogue({
+                customer: pageName?.textContent?.trim() ?? "",
+                success: readLayer(item, "Scenario Success Message"),
+                failure: readLayer(item, "Scenario Failure Message"),
+                wrong_product: readLayer(item, REASON_LAYER.wrong_product),
+                too_intense: readLayer(item, REASON_LAYER.too_intense),
+                too_subtle: readLayer(item, REASON_LAYER.too_subtle),
+            })
+        }, [])
+
+        // Canvas and thumbnails: keep the card exactly as designed.
+        if (outcomeStatus(outcome) !== "ready" || !outcome.session) return <Component {...props} ref={setRefs} />
+
+        let card: CardState
+        if (savedMode()) card = outcomeCardState(outcome, sync)
+        else {
+            const local = currentEvaluation(outcome)
+            card = { variant: local?.result === "success" ? "Accepted" : "Rejected", reason: localReason(outcome), attempt: null, problem: null, canRetry: false }
+        }
+
+        const name = dialogue.customer || "Your customer"
+        const firstName = name.split(" ")[0]
+        const reasonMessage = card.reason ? dialogue[card.reason] : ""
+        const submission = submissionOf(outcome)
+        const reward = card.attempt?.rewardAmount ?? 0
+        const rewardStatus =
+            card.attempt?.rewardStatus === "rewarded"
+                ? "coins saved to your ledger"
+                : card.attempt?.rewardStatus === "already-rewarded"
+                  ? "coins · this request was already rewarded"
+                  : card.attempt?.rewardStatus === "not-accepted"
+                    ? "coins · not your accepted request"
+                    : "coins"
+
+        // Prop names are the card's own property names (Framer reads these before its internal ids).
+        const byVariant: Record<CardVariant, CardProps> = {
+            Accepted: {
+                heading: firstName + " loves it!",
+                customerDialogue: dialogue.success,
+                rewardAmount: reward,
+                rewardStatus,
+                statusMessage: "Saved to your account.",
+                primaryLabel: "View Store Ledger",
+                primaryLink: PAGE.storeLedger,
+                onPrimary: prepareLeaveOutcome,
+                secondaryLabel: "Continue to Flagship Store",
+                secondaryLink: PAGE.flagshipStore,
+                onSecondary: prepareLeaveOutcome,
+            },
+            Rejected: {
+                heading: firstName + " isn't convinced",
+                customerDialogue: reasonMessage || dialogue.failure,
+                reasonLabel: card.reason ? REASON_LABEL[card.reason] : "Not quite right",
+                rewardAmount: 0,
+                rewardStatus: "coins",
+                statusMessage: "Saved. No coins this time; try again with no penalty.",
+                primaryLabel: "Try Again",
+                primaryLink: PAGE.makeupTryOn,
+                onPrimary: prepareRetryLook,
+                secondaryLabel: "Choose Another Product",
+                secondaryLink: PAGE.products,
+                onSecondary: prepareChooseAnotherProduct,
+            },
+            Saving: {
+                heading: "Saving your recommendation…",
+                statusMessage: "Checking with " + firstName + " and saving to your account.",
+            },
+            Failed: {
+                heading: "Couldn't save yet",
+                statusMessage: (card.problem ?? "Something went wrong.") + " Your look is kept in this tab.",
+                primaryLabel: card.canRetry ? "Try Saving Again" : "Back to Try-On",
+                primaryLink: card.canRetry ? undefined : PAGE.makeupTryOn,
+                onPrimary: () => {
+                    if (card.canRetry && submission) retryRecommendation(submission)
+                    else prepareRetryLook()
+                },
+                secondaryLabel: "Choose Another Product",
+                secondaryLink: PAGE.products,
+                onSecondary: prepareChooseAnotherProduct,
+            },
+        }
+
+        const { onPrimary, onSecondary, ...cardProps } = byVariant[card.variant]
+        // One click runs its action once, whichever of the two routes below reaches it first.
+        const once = (action?: () => void) => () => {
+            const now = Date.now()
+            if (!action || now - lastAction.current < 800) return
+            lastAction.current = now
+            action()
+        }
+        const primary = once(onPrimary)
+        const secondary = once(onSecondary)
+        return (
+            <Component
+                {...props}
+                ref={setRefs}
+                variant={card.variant}
+                customerName={name}
+                {...cardProps}
+                // The card's "On Primary Click" / "On Secondary Click" events (readable name and variable id).
+                onPrimaryClick={primary}
+                gOQ2mawId={primary}
+                onSecondaryClick={secondary}
+                A6SZAPvGN={secondary}
+                // Same actions from the card's two buttons, caught before their links navigate.
+                onClickCapture={(event: MouseEvent) => {
+                    props.onClickCapture?.(event)
+                    const button = (event.target as Element | null)?.closest?.('[data-framer-name="Primary Action"], [data-framer-name="Secondary Action"]')
+                    if (!button) return
+                    if (button.getAttribute("data-framer-name") === "Primary Action") primary()
+                    else secondary()
+                }}
+            />
+        )
     })
 }

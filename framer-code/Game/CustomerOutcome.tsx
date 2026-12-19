@@ -127,6 +127,16 @@ export interface ScenarioRules {
     /** "Maximum Intensity" (0–100). null when missing or invalid; see maxIntensityIssue. */
     maxIntensity: number | null
     maxIntensityIssue: DataIssue | null
+    /** "Minimum Intensity" (0–100). null when not set: no lower limit. */
+    minIntensity?: number | null
+}
+
+/** Reads the bound "Minimum Intensity" text. Blank or not a whole number 0–100 means no lower limit. */
+export function parseMinIntensity(text: string | null | undefined): number | null {
+    const raw = (text ?? "").trim()
+    if (raw === "") return null
+    const value = Number(raw)
+    return Number.isInteger(value) && value >= 0 && value <= 100 ? value : null
 }
 
 export function splitList(text: string | null | undefined): string[] {
@@ -177,7 +187,7 @@ export interface Check {
 
 /** Specific, game-side explanation of a declined look (the CMS Failure Message stays general dialogue). */
 export interface FailureReason {
-    kind: "product-mismatch" | "excessive-intensity" | "finish-mismatch" | "missing-product-match"
+    kind: "product-mismatch" | "excessive-intensity" | "too-subtle" | "finish-mismatch" | "missing-product-match"
     message: string
 }
 
@@ -203,7 +213,8 @@ export function peakIntensity(layers: Layer[]): number {
  * mismatch is named only as a contributing reason when the product itself doesn't match.
  */
 export function evaluate(session: OutcomeSession, rules: ScenarioRules, product: GameProduct): Evaluation {
-    const peak = peakIntensity(session.layers)
+    // Rounded like the server (submitRecommendation), so both always agree at the boundaries.
+    const peak = Math.round(peakIntensity(session.layers))
     const productText = [product.tags, product.finish, product.name].join(", ")
     const reasons: FailureReason[] = []
 
@@ -242,8 +253,12 @@ export function evaluate(session: OutcomeSession, rules: ScenarioRules, product:
     } else if (peak > rules.maxIntensity) {
         intensityCheck = { id: "intensity", status: "fail", title: "Intensity", detail: `Applied up to ${peak}; this request allows up to ${rules.maxIntensity}.` }
         reasons.push({ kind: "excessive-intensity", message: `Too intense: applied at ${peak}, above this request's maximum of ${rules.maxIntensity}.` })
+    } else if (productCheck.status === "pass" && rules.minIntensity != null && peak < rules.minIntensity) {
+        // Same order as the server: wrong product, then too intense, then too subtle (first one wins).
+        intensityCheck = { id: "intensity", status: "fail", title: "Intensity", detail: `Applied up to ${peak}; this request needs at least ${rules.minIntensity}.` }
+        reasons.push({ kind: "too-subtle", message: `Too subtle: applied at ${peak}, below this request's minimum of ${rules.minIntensity}.` })
     } else {
-        intensityCheck = { id: "intensity", status: "pass", title: "Intensity", detail: `Applied up to ${peak}, within this request's maximum of ${rules.maxIntensity}.` }
+        intensityCheck = { id: "intensity", status: "pass", title: "Intensity", detail: rules.minIntensity != null ? `Applied up to ${peak}, within this request's range of ${rules.minIntensity}–${rules.maxIntensity}.` : `Applied up to ${peak}, within this request's maximum of ${rules.maxIntensity}.` }
     }
 
     // 3. Desired finish (reported, not scored)

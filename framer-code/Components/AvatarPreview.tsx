@@ -34,12 +34,67 @@ const TAUPE = "#6F5A57"
 type Rect = [x: number, y: number, w: number, h: number, color: string]
 
 /** Placeholder blocks in sprite pixels (outline first, then fill). */
+type Box = [x: number, y: number, w: number, h: number]
+
+/**
+ * One merged shape: every outline first, then every fill 1px inside, so
+ * overlapping boxes read as a single silhouette.
+ */
+function silhouette(boxes: Box[], color: string): Rect[] {
+    return [
+        ...boxes.map(([x, y, w, h]): Rect => [x, y, w, h, OUTLINE]),
+        ...boxes.map(([x, y, w, h]): Rect => [x + 1, y + 1, w - 2, h - 2, color]),
+    ]
+}
+
+/**
+ * TEMPORARY block outlines, one per hairstyle, so each choice is visible in
+ * the Stage 1 preview. "back" is drawn behind the body and head, "front" over
+ * them; each inner list is its own shape. Replaced by the sprite art in Stage 2.
+ */
+const HAIR_BLOCKS: Record<string, { back: Box[][]; front: Box[][] }> = {
+    // chin-length, with a fringe and straight sides
+    bob: {
+        back: [],
+        front: [[[8, 6, 16, 7], [8, 11, 4, 12], [20, 11, 4, 12]]],
+    },
+    // long hair falling behind the shoulders, with wavy ends
+    "long-waves": {
+        back: [[[5, 9, 22, 24], [4, 28, 4, 7], [24, 28, 4, 7]]],
+        front: [[[8, 6, 16, 7], [8, 11, 4, 17], [20, 11, 4, 17]]],
+    },
+    // a full, rounded cloud of curls around the head
+    curls: {
+        back: [[[5, 5, 22, 21], [3, 9, 5, 13], [24, 9, 5, 13], [9, 2, 14, 6]]],
+        front: [[[8, 6, 16, 5]]],
+    },
+    // hair pulled back tight, with a bun on top
+    bun: {
+        back: [[[12, 1, 8, 7]]],
+        front: [[[9, 6, 14, 6], [8, 9, 3, 7], [21, 9, 3, 7]]],
+    },
+    // two braids hanging in front of the shoulders
+    braids: {
+        back: [],
+        front: [
+            [[8, 6, 16, 7], [8, 11, 4, 9], [20, 11, 4, 9]],
+            [[7, 19, 5, 4]], [[7, 22, 5, 4]], [[7, 25, 5, 4]], [[8, 28, 4, 4]],
+            [[20, 19, 5, 4]], [[20, 22, 5, 4]], [[20, 25, 5, 4]], [[20, 28, 4, 4]],
+        ],
+    },
+}
+
 function mannequin(a: AvatarAppearance): Rect[] {
     const skin = optionHex("skinTone", a.skinTone) ?? "#D9A177"
     const outfit = optionHex("outfit", a.outfit) ?? "#F1E2C8"
     const hair = optionHex("hairColor", a.hairColor) ?? "#4E2F22"
     const scarf = optionHex("headwearColor", a.headwearColor) ?? "#E5A3B5"
-    const blocks: Rect[] = [
+    const scarfOn = a.headwear === "headscarf"
+    const hairBlocks = HAIR_BLOCKS[a.hairstyle] ?? HAIR_BLOCKS.bob
+    const blocks: Rect[] = []
+    // hair behind the body (hidden while the headscarf is on)
+    if (!scarfOn) for (const shape of hairBlocks.back) blocks.push(...silhouette(shape, hair))
+    blocks.push(
         // body (outfit)
         [7, 27, 18, 20, OUTLINE],
         [8, 28, 16, 18, outfit],
@@ -48,14 +103,13 @@ function mannequin(a: AvatarAppearance): Rect[] {
         [14, 23, 4, 6, skin],
         // head
         [9, 8, 14, 17, OUTLINE],
-        [10, 9, 12, 15, skin],
-    ]
-    if (a.headwear === "headscarf") {
+        [10, 9, 12, 15, skin]
+    )
+    if (scarfOn) {
         // a simple hood block over the head and shoulders
         blocks.push([7, 5, 18, 26, OUTLINE], [8, 6, 16, 24, scarf], [11, 11, 10, 11, OUTLINE], [12, 12, 8, 9, skin])
     } else {
-        // a simple hair cap block (the hairstyle itself is named in the summary)
-        blocks.push([8, 6, 16, 7, OUTLINE], [9, 7, 14, 5, hair], [8, 12, 3, 7, OUTLINE], [9, 12, 2, 6, hair], [21, 12, 3, 7, OUTLINE], [21, 12, 2, 6, hair])
+        for (const shape of hairBlocks.front) blocks.push(...silhouette(shape, hair))
     }
     return blocks
 }

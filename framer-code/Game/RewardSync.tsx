@@ -35,6 +35,16 @@ export interface RecommendationSubmission {
     submittedAt: number
 }
 
+export type RejectionReason = "wrong_product" | "too_intense" | "too_subtle"
+
+const REASONS: readonly RejectionReason[] = ["wrong_product", "too_intense", "too_subtle"]
+
+/** Servers deployed before rejection reasons return no reason: treat it as unknown (null). */
+function withReason(attempt: SavedAttempt): SavedAttempt {
+    const reason = (attempt as { reason?: unknown }).reason
+    return { ...attempt, reason: attempt.result === "failure" && REASONS.includes(reason as RejectionReason) ? (reason as RejectionReason) : null }
+}
+
 export type SavedRewardStatus = "rewarded" | "already-rewarded" | "not-accepted" | "failed"
 
 export interface SavedAttempt {
@@ -44,6 +54,8 @@ export interface SavedAttempt {
     product: string
     peakIntensity: number
     result: "success" | "failure"
+    /** Why the customer declined, decided by the server (checked in this order). null when accepted. */
+    reason: RejectionReason | null
     rewardStatus: SavedRewardStatus
     rewardAmount: number
     submittedAt: number
@@ -227,7 +239,7 @@ function readMarker() {
         if (!raw || typeof raw.userId !== "string") return
         markerUserId = raw.userId
         pending = (Array.isArray(raw.pending) ? raw.pending : []).map(parseSubmission).filter(Boolean).slice(0, MAX_PENDING) as RecommendationSubmission[]
-        if (raw.results && typeof raw.results === "object") results = raw.results
+        if (raw.results && typeof raw.results === "object") results = Object.fromEntries(Object.entries(raw.results as Record<string, SavedAttempt>).map(([k, a]) => [k, withReason(a)]))
     } catch {}
 }
 
@@ -340,7 +352,7 @@ async function flush(): Promise<void> {
                 continue
             }
             retry = 0
-            results[attemptKeyOf(submission)] = r.value!.attempt
+            results[attemptKeyOf(submission)] = withReason(r.value!.attempt)
             pending = pending.slice(1)
             changed = true
             writeMarker()
@@ -354,6 +366,27 @@ async function flush(): Promise<void> {
         flushAgain = false
         void flush()
     }
+}
+
+/**
+ * "Try saving again" on the Outcome Card. A submission still waiting in this tab is sent now;
+ * one the server refused is sent again with the SAME attempt key. The server records each key
+ * once and returns the original result for repeats, so a retry can never pay a reward twice.
+ */
+export function retryRecommendation(input: RecommendationSubmission) {
+    if (!started) return
+    const submission = parseSubmission(input)
+    if (!submission) return
+    const key = attemptKeyOf(submission)
+    if (results[key]) return
+    if (retryTimer) {
+        clearTimeout(retryTimer)
+        retryTimer = null
+    }
+    if (pending.some((p) => attemptKeyOf(p) === key)) {
+        emitQueue({ phase: "saving", message: null })
+        void flush()
+    } else submitRecommendationToConvex(submission)
 }
 
 function scheduleRetry() {

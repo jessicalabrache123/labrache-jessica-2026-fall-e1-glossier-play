@@ -3,8 +3,8 @@ import { callAuthed } from "./ConvexConnection.tsx"
 
 /**
  * Phase 2 data layer for the player's profile and avatar (Convex development
- * deployment). No page uses it yet: the Avatar Customization page has no
- * options, so this only provides load/save calls for when it does.
+ * deployment). Used by Overrides/AvatarOverrides.tsx to save the Avatar
+ * Creator's name and look.
  *
  * Avatar fields hold option identifiers (lowercase slugs such as "tone-3").
  * The display name is a profile label, never an identity.
@@ -15,6 +15,9 @@ export interface AvatarSelection {
     hairstyle: string | null
     hairColor: string | null
     outfit: string | null
+    /** "none" | "headscarf" (null on avatars saved before headwear existed). */
+    headwear: string | null
+    headwearColor: string | null
     updatedAt: number
 }
 
@@ -63,7 +66,7 @@ export async function loadMyProfile(): Promise<PlayerProfile | null> {
 }
 
 /** Saves avatar selections. Fields left out keep their saved value; null clears one. */
-export async function saveMyAvatar(selection: Partial<Record<"skinTone" | "hairstyle" | "hairColor" | "outfit", string | null>>): Promise<{ ok: boolean; message?: string }> {
+export async function saveMyAvatar(selection: Partial<Record<"skinTone" | "hairstyle" | "hairColor" | "outfit" | "headwear" | "headwearColor", string | null>>): Promise<{ ok: boolean; message?: string }> {
     const r = await callAuthed<null>("mutation", "profile:saveMyAvatar", selection)
     if (!r.ok) return { ok: false, message: r.message }
     await loadMyProfile()
